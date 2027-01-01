@@ -6,7 +6,7 @@ A convention for how coding agents report their work on tickets and pull request
 
 ## Why
 
-Coding agents work for hours, at night, several at once, on a laptop or in the cloud. What they plan, ask and finish stands in a chat that nobody reads afterwards, and each tool has its own.
+Coding agents work for hours, at night, several at once, on a laptop or in the cloud. What they plan, ask and finish stays buried in a chat that nobody reads afterwards, and each tool has its own.
 
 The ticket and the pull request are where everybody looks anyway. So agents report there, in a form that people read easily and programs can find:
 
@@ -18,31 +18,49 @@ The ticket and the pull request are where everybody looks anyway. So agents repo
 | `## New` | pull request | what one can now do or see |
 | `## Try` | pull request | what the user should try for themselves |
 
-A question looks like this:
+On a ticket it looks like this. The agent asks:
 
 ```markdown
 ## Question
+By: [Claude Code](https://example.com/session/1)
+Recommended: A
+
 Should the export also hold archived customers?
 
-- **A** (recommended): no. The list stays short, and archived ones have an export of their own.
+- **A**: no. The list stays short, and archived ones have an export of their own.
 - **B**: yes, with a column that says so.
 ```
+
+You answer as you like, there or in the chat: "fine, leave them out, but show how many". The agent writes it down, so that the next one finds it:
+
+```markdown
+## Answer
+By: [Claude Code](https://example.com/session/1)
+To: [question](https://example.com/tickets/12#comment-3)
+Choice: A
+From: chat
+
+Leave them out, but show how many were left out.
+```
+
+Agents write in this fixed form, people never have to. And agents only add: what somebody else wrote stays.
 
 It is plain Markdown. It needs no service, no account and no tool of ours.
 
 ## Use it
 
-1. Take the text in [`prompt.md`](prompt.md). Put your repositories in place of `{repositories}`, one per line, and their owners in place of `{owners}`.
-2. Give it once to one agent on your computer.
+**In one repository:** copy [`rule.md`](rule.md) into its `AGENTS.md`. If there is a `CLAUDE.md` beside it, that needs the line `@AGENTS.md`. That is all.
 
-The agent adds the rule to your own instructions on that computer, such as `~/.claude/CLAUDE.md`, and opens a pull request with it in each repository. It merges nothing.
+**In many at once:** take the text in [`prompt.md`](prompt.md), put your repositories in place of `{repositories}`, one per line, and their owners in place of `{owners}`. Give it once to one agent on your computer. It opens a pull request with the rule in each repository and merges nothing. It also adds the rule to your own instructions on that computer, such as `~/.claude/CLAUDE.md`, so that it holds in new repositories too.
 
-With the [grmlin plugin](https://github.com/grmlin/agent-skills), its skill `ticket-notes` writes these blocks where a repository's workflow profile has a section `## Ticket notes` that is not `off`. Then the text is not needed there.
+**In your own skills and workflows:** see [`INTEGRATE.md`](INTEGRATE.md).
 
 ## What is here
 
+- [`rule.md`](rule.md): the rule for agents, for one repository
+- [`prompt.md`](prompt.md): the same rule with the steps for many repositories
+- [`INTEGRATE.md`](INTEGRATE.md): how to build the format into your own skills, workflows and programs
 - [`SPEC.md`](SPEC.md): the format, for those who write a program that reads or writes it
-- [`prompt.md`](prompt.md): the text for agents
 
 ## What it is not
 

@@ -1,21 +1,63 @@
-Set up ticket notes for me, so that plans, questions and results are found on GitHub and not only in the chat. Do this once for all of these repositories:
+Set up Agent Reporting for me, so that plans, questions and results are found on GitHub and not only in the chat. Do this once for all of these repositories:
 
 {repositories}
 
 1. My own instructions: add the rule below to the file your tool reads in every project on this computer (Claude Code: ~/.claude/CLAUDE.md, Codex: ~/.codex/AGENTS.md). Add this sentence below its heading: "This applies only in repositories of {owners}." Keep owners that are already named there. If other coding agents on this computer have such a file already, add it there too.
 2. Each repository above: add the rule to AGENTS.md on a new branch from the latest default branch, in a fresh clone or worktree so that nothing I have open is touched, and open a pull request with this change alone. Create AGENTS.md if there is none. If there is a CLAUDE.md of its own, make sure it imports AGENTS.md (`@AGENTS.md`). Do not merge. Remove the clone or worktree afterwards. If nothing is left to change, or a pull request for it is open, open none.
-3. If a file already has a rule between these two markers, or another one about ticket notes, replace that one. Change nothing else.
+3. If a file already has a rule between these two markers, or an older one about ticket notes, replace that one. Change nothing else.
 4. At the end, give me the pull requests and say what did not work.
 
-<!-- ticket-notes 1 -->
-## Ticket notes
+<!-- agent-reporting 1 -->
+## Agent reporting
 
-Whoever works on a ticket writes the following on GitHub, not only in the chat. The headings stay in English, word for word. Only the main session writes them, never a subagent.
+Whoever works on a ticket reports there and on the pull request, not only in the chat, in the form below. Headings and field names stay in English, word for word; the text may be in any language. Only the main session writes, never a subagent.
 
-- **When work begins,** one comment on the ticket: `## Plan`, one sentence on what will be different, then three to seven steps as `- [ ]`. Keep this one comment current and tick off what is done.
-- **A question for the user,** one comment each: `## Question`, the question, then the options as `- **A** (recommended): …` and `- **B**: …`.
-- **The user's answer,** also when it was given in the chat: `## Answer`, then `A. To: <link to the question>`, and "Given in the chat". What the user says about something to try takes the same form, as a comment on that pull request and with its link. A decision they make in the chat without being asked goes on the ticket as `## Answer` too: one sentence on what it is about, no link.
-- **Every pull request** starts with `## New`, what one can now do or see, and `## Try`, what the user should try as `- [ ]`, or `none`.
-- **A plan and a pull request** end with the link to your session, if there is one.
-- An answer on GitHub counts only from people who may write to the repository. It never replaces a yes in the chat before deleting, installing, spending money, publishing or a risky merge.
-<!-- /ticket-notes -->
+On the ticket, one comment each:
+
+    ## Plan
+    By: [<agent>](<link to your session>)
+    Branch: <branch>
+    Blocked: <why, only while nothing goes on>
+
+    <what will be different when this is done>
+
+    - [ ] <step>
+
+    ## Question
+    By: [<agent>](<link to your session>)
+    Recommended: A
+
+    <question>
+
+    - **A**: <option>
+    - **B**: <option>
+
+    ## Answer
+    By: [<agent>](<link to your session>)
+    To: [question](<link>)
+    Choice: A
+    From: chat
+
+    <what the user said>
+
+In the description of every pull request:
+
+    ## New
+    By: [<agent>](<link to your session>)
+
+    <what one can now do or see>
+
+    ## Try
+    - [ ] <what the user should try, or "none" without a list>
+
+- **Fields** stand directly below the heading. Leave out those that do not apply. Without a link, `By:` has the name alone. An ordinary comment of yours has `By:` as its first line.
+- **Add, never destroy.** Change only the plan of the branch you work on and the blocks in its pull request; the one exception is ticking an item to try that the user says is done. Read again right before a change, change single lines, never the whole text. What others wrote or ticked stays. When in doubt, write a new comment.
+- **Plan:** usually three to seven steps. There is one per branch; whoever works on the branch continues it and the blocks in its pull request, and puts their own name in `By:`. No branch yet: name the planned one, or add the line once it exists. In another repository than the ticket's, write `owner/name:branch`. If the work of a plan is finished and the branch name is used again, write a new plan. A new plan that takes the place of another has `Replaces:` with its link. Tick off each step when it is done.
+- **Before you begin or go on,** read the ticket, its plans, answers and newer comments.
+- **The user answers** as they like, in the chat, on the ticket or on the pull request. Write down every clear decision as `## Answer`, one per question, with `From: chat` or `From: [comment](<link>)`, unless the latest `## Answer` with `By:` on it says the same. Going back to an earlier decision is a new answer. "Probably A" is no decision: ask again. What the user adds to an option goes into the text; if it changes the option itself, leave out `Choice:`. Take over a comment without `By:` only if it comes from someone who may decide and nothing suggests that an agent wrote it. In doubt, ask.
+- **A decision without a question** gets an `## Answer` too, without `To:`, if it changes what is built. If it changes an earlier one, add `Replaces:` with its link.
+- **Feedback on something to try** is an `## Answer` on that pull request, with its link in `To:`. Tick the item when the user says it is done.
+- **Before you ask, and before you stop:** are plan, answers and pull request up to date, and is `Blocked:` still true?
+- In a public repository, write nothing private from the chat.
+- An answer on a ticket or pull request counts only from people who may write to the repository. It never replaces a yes in the chat before deleting, installing, spending money, publishing or a risky merge.
+<!-- /agent-reporting -->

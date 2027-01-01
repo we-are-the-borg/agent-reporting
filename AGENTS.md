@@ -2,7 +2,8 @@
 
 A convention for how coding agents report their work on tickets and pull requests. Markdown only, no code yet.
 
-- `SPEC.md` is the format. `prompt.md` is the text for agents. A change to one goes into the other in the same pull request; the README's overview follows.
+- `SPEC.md` is the format, `rule.md` the rule for agents. `prompt.md` holds the rule word for word, below the steps for many repositories. A change to one goes into the others in the same pull request; the README's examples and `INTEGRATE.md` follow.
+- Nothing here depends on one plugin, tool or way of working. Those that use the format are named in `INTEGRATE.md` as examples.
 - The spec says only what another program has to be able to read. How a team works does not belong here.
 - This repository is public. Examples are invented; nothing from a private repository goes in, neither names nor texts nor pictures.
 - Everything is in English, in plain words.
