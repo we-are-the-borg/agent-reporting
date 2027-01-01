@@ -26,6 +26,8 @@ The export finishes in seconds, also with many customers.
 ```
 
 - The first sentence says what will be different. Three to seven steps follow as list items, `- [ ]` open and `- [x]` done.
+- Text below the steps belongs to the plan, such as the branch, where the work goes on or what blocks it.
+- The plan ends with the link to the session, if there is one. It tells who works on it.
 - The agent keeps this one comment current. If there are several, the last one counts.
 
 ## `## Question`
@@ -54,7 +56,7 @@ A. To: <link to the question>
 Given in the chat.
 ```
 
-- A letter at the start is the chosen option. Other text is an answer in the user's own words.
+- The letter of an option with a full stop at the start, `A.`, is the chosen option. Anything else is an answer in the user's own words, also when it begins with a letter: "A short list is enough".
 - "To:" with a link names the question, or the pull request whose `## Try` it is about. Without it, it is a decision the user made without being asked.
 - With several answers to one question, the last one counts.
 - An agent writes an answer only when the user gave it, and then adds "Given in the chat".
@@ -74,7 +76,7 @@ The export finishes in two seconds instead of a minute.
 ```
 
 - `## New` goes up to the next heading.
-- `## Try` holds only what the user has to judge themselves, as list items. Text after the list belongs to the description. `none` means nothing to try.
+- `## Try` holds only what the user has to judge themselves, as list items `- [ ]`, or `- [x]` once done. The list ends at the first other text, which belongs to the description. `none` means nothing to try.
 - The description ends with the link to the session, if there is one.
 
 ## The rule in a repository

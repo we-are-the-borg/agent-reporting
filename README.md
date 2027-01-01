@@ -32,9 +32,12 @@ It is plain Markdown. It needs no service, no account and no tool of ours.
 
 ## Use it
 
-Give the text in [`prompt.md`](prompt.md) to your agent once. It sets up all repositories you name in it, by pull request.
+1. Take the text in [`prompt.md`](prompt.md). Put your repositories in place of `{repositories}`, one per line, and their owners in place of `{owners}`.
+2. Give it once to one agent on your computer.
 
-With the [grmlin plugin](https://github.com/grmlin/agent-skills) for Claude Code, the skill `ticket-notes` does the same.
+The agent adds the rule to your own instructions on that computer, such as `~/.claude/CLAUDE.md`, and opens a pull request with it in each repository. It merges nothing.
+
+With the [grmlin plugin](https://github.com/grmlin/agent-skills), its skill `ticket-notes` writes these blocks where a repository's workflow profile has a section `## Ticket notes` that is not `off`. Then the text is not needed there.
 
 ## What is here
 
