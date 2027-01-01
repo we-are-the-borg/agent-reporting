@@ -49,7 +49,7 @@ It is plain Markdown. It needs no service, no account and no tool of ours.
 
 ## Use it
 
-**In one repository:** copy [`rule.md`](rule.md) into its `AGENTS.md`. For Claude Code, a `CLAUDE.md` beside it needs the line `@AGENTS.md`. That is all.
+**In one repository:** copy [`rule.md`](rule.md) into its `AGENTS.md`. If there is a `CLAUDE.md` beside it, that needs the line `@AGENTS.md`. That is all.
 
 **In many at once:** take the text in [`prompt.md`](prompt.md), put your repositories in place of `{repositories}`, one per line, and their owners in place of `{owners}`. Give it once to one agent on your computer. It opens a pull request with the rule in each repository and merges nothing. It also adds the rule to your own instructions on that computer, such as `~/.claude/CLAUDE.md`, so that it holds in new repositories too.
 

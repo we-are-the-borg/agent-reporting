@@ -6,18 +6,19 @@ What agents write on tickets and pull requests, and how a program reads it. *Tic
 
 **Agents write in a fixed form, people write as they like.** A person answers where and how it suits them. The agent reads it and writes it down in the fixed form. Programs evaluate only the fixed form. They show a free comment below an open question, but do not count it as an answer.
 
-**Agents add, they never destroy.** An agent changes only the plan of the branch it works on and the blocks in that branch's pull request. It reads them again right before a change and changes single lines. What others wrote or ticked stays, and so does a template. A changed decision is a new answer; the old one stays. This is a duty of the agent, not a guarantee: when two change the same text in the same second, the later one wins.
+**Agents add, they never destroy.** An agent changes only the plan of the branch it works on and the blocks in that branch's pull request; the one exception is ticking an item to try that the user says is done. It reads them again right before a change and changes single lines. What others wrote or ticked stays, and so does a template. A changed decision is a new answer; the old one stays. This is a duty of the agent, not a guarantee: when two change the same text in the same second, the later one wins.
 
 ## Blocks
 
 - A block begins with one of the headings `## Plan`, `## Question`, `## Answer`, `## New`, `## Try`, word for word and always in English. The text may be in any language.
-- It ends at the next heading of level 1 or 2, or at the end of the text. `###` still belongs to it.
-- Inside a code block nothing counts: no heading, no field, no list item.
+- A heading is a line that begins with `#` or `##` and a space. A line underlined with `---` or `===` is none.
+- A block ends at the next heading, or at the end of the text. `###` still belongs to it.
+- Inside a code block, a quote or an HTML comment nothing counts: no heading, no field, no list item.
 - If a heading stands twice in one text, the first one counts.
-- Lines at the end in which a tool names itself ("Generated with …") are not part of the text.
+- Lines at the end in which a tool names itself ("Generated with …") or that hold only a link to its session are not part of the text.
 - A block is understandable without the chat. In a public repository it holds nothing private from there.
 - Only the agent's main session writes blocks, never a subagent.
-- Blocks and answers count only from people who may write to the repository. In a public one anybody could write them otherwise.
+- Plans, questions and answers count only from people who may write to the repository. In a public one anybody could write them otherwise. `## New` and `## Try` count in every pull request.
 
 ## Fields
 
@@ -35,7 +36,7 @@ Fields are the lines `Name: value` directly below the heading. Empty lines befor
 | `Replaces:` | Plan, Answer | a link to the plan or answer that no longer holds |
 
 - Names are in English, word for word. A link is written as `[word](<link>)`, so that the text stays readable. A bare link is valid too.
-- A field that does not apply is left out. If one stands twice, the first counts.
+- A field that does not apply is left out. One without a value counts as missing. If one stands twice, the first counts. A known name in a block it does not belong to is skipped and does not end the fields.
 
 **`By:` is on everything an agent writes.** An ordinary comment without a block has it as its first line. In a pull request the one below `## New` also holds for `## Try`. It names who worked on the block last. Without it, the origin is unknown: a program shows the text and says so, but does not count it as a decision. `By:` is a statement, not proof, because agents often write under the user's own account.
 
@@ -76,9 +77,9 @@ Should the export also hold archived customers?
 - **B**: yes, with a column that says so.
 ```
 
-- The text before the options is the question, text after them belongs below them.
+- Options are list items `- **A**: …`, each with one capital letter. The text before them is the question, text after them belongs below them.
 - Without options it is an open question.
-- It is open until an `## Answer` names it in `To:`.
+- It is open until an `## Answer` that counts names it in `To:`. After that it stays settled, also when a later answer replaces the first.
 
 ## `## Answer`
 
@@ -98,7 +99,7 @@ Yes, but show how many were left out.
 - The agent may take over a free comment if it comes from someone who may decide and nothing suggests that an agent wrote it. In doubt it asks.
 - The text says what the person said. A program shows it wherever it shows the choice, because it may hold a condition. If it changes the option itself, `Choice:` is left out.
 - One answer per question, also when several are answered at once.
-- With several answers to one question, the one created last counts, also without `Replaces:`.
+- With several answers to one question, the one created last counts, also without `Replaces:`. Answers that do not count, such as those without `By:`, are left out first.
 - Without `To:` it is a decision nobody had asked for. It is written down if it changes what is built, and needs `Replaces:` when it changes an earlier one.
 - Before writing, the agent looks whether another one has written the same down already.
 - A program in which a person answers writes this form itself, with its own name in `By:`.
@@ -133,8 +134,10 @@ A program drops nothing in silence:
 
 | Case | What it does |
 |---|---|
+| A block stands twice in one text | shows the second one too and says that it does not count |
 | `By:` is missing | shows the text, origin unknown, no decision |
 | `## Try` has text, but no items and not `none` | shows the text as it is and says that the list is missing |
+| `## Try` is missing or empty | says that nothing is known about what to try |
 | `Choice:` or `Recommended:` names no option of the question | treats it as missing and shows the text |
 | `To:` or `Replaces:` leads nowhere | shows the block as if the field were missing, with the link |
 | A name that is not in the table | it is text, and ends the fields |
