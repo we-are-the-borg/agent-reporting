@@ -99,7 +99,7 @@ Yes, but show how many were left out.
 - The agent may take over a free comment if it comes from someone who may decide and nothing suggests that an agent wrote it. In doubt it asks.
 - The text says what the person said. A program shows it wherever it shows the choice, because it may hold a condition. If it changes the option itself, `Choice:` is left out.
 - One answer per question, also when several are answered at once.
-- With several answers to one question, the one created last counts, also without `Replaces:`. Answers that do not count, such as those without `By:`, are left out first.
+- With several answers to one question, the one created last counts, also without `Replaces:`. Answers that do not count, such as those without `By:`, are left out first. Feedback on a pull request all counts.
 - Without `To:` it is a decision nobody had asked for. It is written down if it changes what is built, and needs `Replaces:` when it changes an earlier one.
 - Before writing, the agent looks whether another one has written the same down already.
 - A program in which a person answers writes this form itself, with its own name in `By:`.
