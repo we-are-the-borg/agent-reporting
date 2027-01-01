@@ -1,0 +1,54 @@
+<!-- agent-reporting 1 -->
+## Agent reporting
+
+Whoever works on a ticket reports on GitHub, not only in the chat, in the form below. Headings and field names stay in English, word for word; the text may be in any language. Only the main session writes, never a subagent.
+
+On the ticket, one comment each:
+
+    ## Plan
+    By: [<agent>](<link to your session>)
+    Branch: <branch>
+    Blocked: <why, only while nothing goes on>
+
+    <what will be different when this is done>
+
+    - [ ] <step>
+
+    ## Question
+    By: [<agent>](<link to your session>)
+    Recommended: A
+
+    <question>
+
+    - **A**: <option>
+    - **B**: <option>
+
+    ## Answer
+    By: [<agent>](<link to your session>)
+    To: [question](<link>)
+    Choice: A
+    From: chat
+
+    <what the user said>
+
+In the description of every pull request:
+
+    ## New
+    By: [<agent>](<link to your session>)
+
+    <what one can now do or see>
+
+    ## Try
+    - [ ] <what the user should try, or "none" without a list>
+
+- **Fields** stand directly below the heading. Leave out those that do not apply. Without a link, `By:` has the name alone. An ordinary comment of yours has `By:` as its first line.
+- **Add, never destroy.** Change only the plan of the branch you work on and the blocks in its pull request. Read again right before a change, change single lines, never the whole text. What others wrote or ticked stays. When in doubt, write a new comment.
+- **Plan:** three to seven steps. There is one per branch; whoever works on the branch continues it and puts their own name in `By:`. A new plan that takes the place of another has `Replaces:` with its link. Tick off each step when it is done.
+- **Before you begin or go on,** read the ticket, its plans, answers and newer comments.
+- **The user answers** as they like, in the chat, on the ticket or on the pull request. Write down every clear decision as `## Answer`, one per question, with `From: chat` or `From: [comment](<link>)`, unless it is there already. "Probably A" is no decision: ask again. What the user adds to an option goes into the text.
+- **A decision without a question** gets an `## Answer` too, without `To:`, if it changes what is built. If it changes an earlier one, add `Replaces:` with its link.
+- **Feedback on something to try** is an `## Answer` on that pull request, with its link in `To:`. Tick the item when the user says it is done.
+- **Before you ask, and before you stop:** are plan, answers and pull request up to date, and is `Blocked:` still true?
+- In a public repository, write nothing private from the chat.
+- An answer on GitHub counts only from people who may write to the repository. It never replaces a yes in the chat before deleting, installing, spending money, publishing or a risky merge.
+<!-- /agent-reporting -->

@@ -2,13 +2,42 @@
 
 What agents write on tickets and pull requests, and how a program reads it. *Ticket* means an issue on GitHub or GitLab or a ticket in another tracker, *pull request* also a merge request, *user* the person the agent works for.
 
-## For all blocks
+## Two principles
 
-- A block begins with its heading, at the start of a line and word for word. Headings stay in English, the text below them may be in any language. A heading inside a code block does not count.
+**Agents write in a fixed form, people write as they like.** A person answers where and how it suits them. The agent reads it and writes it down in the fixed form. Programs evaluate only the fixed form. They show a free comment below an open question, but do not count it as an answer.
+
+**Agents add, they never destroy.** An agent changes only the plan of the branch it works on and the blocks in that branch's pull request. It reads them again right before a change and changes single lines. What others wrote or ticked stays, and so does a template. A changed decision is a new answer; the old one stays. This is a duty of the agent, not a guarantee: when two change the same text in the same second, the later one wins.
+
+## Blocks
+
+- A block begins with one of the headings `## Plan`, `## Question`, `## Answer`, `## New`, `## Try`, word for word and always in English. The text may be in any language.
+- It ends at the next heading of level 1 or 2, or at the end of the text. `###` still belongs to it.
+- Inside a code block nothing counts: no heading, no field, no list item.
+- If a heading stands twice in one text, the first one counts.
+- Lines at the end in which a tool names itself ("Generated with …") are not part of the text.
+- A block is understandable without the chat. In a public repository it holds nothing private from there.
 - Only the agent's main session writes blocks, never a subagent.
-- Plans, questions and answers count only from people who may write to the repository. In a public one anybody could write them otherwise.
-- Lines at the end that name the tool and the session are not part of the text.
-- A block is understandable without the chat.
+- Blocks and answers count only from people who may write to the repository. In a public one anybody could write them otherwise.
+
+## Fields
+
+Fields are the lines `Name: value` directly below the heading. Empty lines before the first one do not matter. The first line that does not begin with a known name ends them, also an empty one. Later in the text a name is only a word.
+
+| Field | In | Value |
+|---|---|---|
+| `By:` | all | the agent, with a link to its session if there is one: `[Claude Code](<link>)` or `Codex` |
+| `Branch:` | Plan | the branch; in another repository `owner/name:branch` |
+| `Blocked:` | Plan | why nothing goes on; only while it is so |
+| `Recommended:` | Question | the letter of an option |
+| `To:` | Answer | a link to the question, or to the pull request whose `## Try` it is about |
+| `Choice:` | Answer | the letter of the chosen option |
+| `From:` | Answer | `chat`, or a link to the comment in which the person said it |
+| `Replaces:` | Plan, Answer | a link to the plan or answer that no longer holds |
+
+- Names are in English, word for word. A link is written as `[word](<link>)`, so that the text stays readable. A bare link is valid too.
+- A field that does not apply is left out. If one stands twice, the first counts.
+
+**`By:` is on everything an agent writes.** An ordinary comment without a block has it as its first line. In a pull request the one below `## New` also holds for `## Try`. It names who worked on the block last. Without it, the origin is unknown: a program shows the text and says so, but does not count it as a decision. `By:` is a statement, not proof, because agents often write under the user's own account.
 
 ## `## Plan`
 
@@ -16,19 +45,21 @@ A comment on the ticket, written when work begins.
 
 ```markdown
 ## Plan
+By: [Claude Code](https://example.com/session/1)
+Branch: fix/export
+Blocked: no access to the test server
+
 The export finishes in seconds, also with many customers.
 
 - [x] Measure where the time goes
 - [ ] Read the customers in one query
 - [ ] Review, merge
-
-<link to the session, if there is one>
 ```
 
-- The first sentence says what will be different. Three to seven steps follow as list items, `- [ ]` open and `- [x]` done.
-- Text below the steps belongs to the plan, such as the branch, where the work goes on or what blocks it.
-- The plan ends with the link to the session, if there is one. It tells who works on it.
-- The agent keeps this one comment current. If there are several, the last one counts.
+- The text before the steps says what will be different. The steps are list items, `- [ ]` open and `- [x]` done.
+- A plan belongs to its branch. Whoever works on the branch continues it. A plan written before the branch exists names the planned one, or gets the line later. Without a branch it belongs to the one in `By:`.
+- If there are several for one branch, the one created last counts. A branch name that is used again after the work is done gets a new plan.
+- A plan that another one replaces no longer counts, nor does its `Blocked:`.
 
 ## `## Question`
 
@@ -36,14 +67,18 @@ A comment on the ticket, one per question.
 
 ```markdown
 ## Question
+By: [Claude Code](https://example.com/session/1)
+Recommended: A
+
 Should the export also hold archived customers?
 
-- **A** (recommended): no. The list stays short, and archived ones have an export of their own.
+- **A**: no. The list stays short, and archived ones have an export of their own.
 - **B**: yes, with a column that says so.
 ```
 
 - The text before the options is the question, text after them belongs below them.
 - Without options it is an open question.
+- It is open until an `## Answer` names it in `To:`.
 
 ## `## Answer`
 
@@ -51,49 +86,74 @@ A comment on the ticket, or on the pull request when it is about something to tr
 
 ```markdown
 ## Answer
-A. To: <link to the question>
+By: [Codex](https://example.com/session/2)
+To: [question](https://example.com/tickets/12#comment-3)
+Choice: A
+From: [comment](https://example.com/tickets/12#comment-4)
 
-Given in the chat.
+Yes, but show how many were left out.
 ```
 
-- The letter of an option with a full stop at the start, `A.`, is the chosen option. Anything else is an answer in the user's own words, also when it begins with a letter: "A short list is enough".
-- "To:" with a link names the question, or the pull request whose `## Try` it is about. Without it, it is a decision the user made without being asked.
-- With several answers to one question, the last one counts.
-- An agent writes an answer only when the user gave it, and then adds "Given in the chat".
+- **Only a clear decision is written down.** "I would probably take A" leaves the question open, and the agent asks again. An answer that puts the decision off is none.
+- The agent may take over a free comment if it comes from someone who may decide and nothing suggests that an agent wrote it. In doubt it asks.
+- The text says what the person said. A program shows it wherever it shows the choice, because it may hold a condition. If it changes the option itself, `Choice:` is left out.
+- One answer per question, also when several are answered at once.
+- With several answers to one question, the one created last counts, also without `Replaces:`.
+- Without `To:` it is a decision nobody had asked for. It is written down if it changes what is built, and needs `Replaces:` when it changes an earlier one.
+- Before writing, the agent looks whether another one has written the same down already.
+- A program in which a person answers writes this form itself, with its own name in `By:`.
 
-An answer on a ticket can settle a question or approve a plan. It never replaces the user's yes in the chat before something is deleted, installed, paid for, published or merged at a risk: agents often write under the user's own account, so nobody can tell from the ticket who wrote it.
+An answer on a ticket can settle a question or approve a plan. It never replaces the user's yes in the chat before something is deleted, installed, paid for, published or merged at a risk.
 
 ## `## New` and `## Try`
 
-The start of a pull request's description.
+In the description of a pull request, at the start where no template says otherwise.
 
 ```markdown
 ## New
+By: [Claude Code](https://example.com/session/1)
+
 The export finishes in two seconds instead of a minute.
 
 ## Try
 - [ ] Settings, Export: does the file open in your spreadsheet?
+
+## Notes
+…
 ```
 
-- `## New` goes up to the next heading.
-- `## Try` holds only what the user has to judge themselves, as list items `- [ ]`, or `- [x]` once done. The list ends at the first other text, which belongs to the description. `none` means nothing to try.
-- The description ends with the link to the session, if there is one.
+- `## Try` holds only what the user has to judge themselves. All its items `- [ ]` and `- [x]` are things to try. Whatever else the description needs comes below a heading of its own.
+- `none` as the only word means nothing to try.
+- An item is ticked by the user, or by the agent when the user said that it is done.
+- Both blocks belong to the branch. Whoever works on it keeps them up to date.
+
+## When a block does not follow the form
+
+A program drops nothing in silence:
+
+| Case | What it does |
+|---|---|
+| `By:` is missing | shows the text, origin unknown, no decision |
+| `## Try` has text, but no items and not `none` | shows the text as it is and says that the list is missing |
+| `Choice:` or `Recommended:` names no option of the question | treats it as missing and shows the text |
+| `To:` or `Replaces:` leads nowhere | shows the block as if the field were missing, with the link |
+| A name that is not in the table | it is text, and ends the fields |
 
 ## The rule in a repository
 
-The rule for agents stands in `AGENTS.md` between two markers:
+[`rule.md`](rule.md) is the rule for agents. It stands in `AGENTS.md` between two markers:
 
 ```markdown
-<!-- ticket-notes 1 -->
+<!-- agent-reporting 1 -->
 …
-<!-- /ticket-notes -->
+<!-- /agent-reporting -->
 ```
 
-The number is the version of the format. It goes up when agents have to write something differently. A program can read from it whether a repository has the rule and whether it is up to date. The markers still have this project's first name; see the issues.
+The number is the version of the format. It goes up when agents have to write something differently. A program can read from it whether a repository has the rule and whether it is up to date. The markers `ticket-notes` are those of the first draft and count as older.
 
-## The text for agents
+## The text for many repositories
 
-[`prompt.md`](prompt.md) has two places that a person or a program fills in:
+[`prompt.md`](prompt.md) holds the same rule and sets it up in many repositories at once. It has two places that a person or a program fills in:
 
 - `{repositories}`: the repositories to set up, one per line, `owner/name`
 - `{owners}`: the owners of all repositories the rule shall hold for, not only of those in this text, joined with commas. The rule also goes into the agent's own instructions on that computer, and a shorter list would narrow it there
