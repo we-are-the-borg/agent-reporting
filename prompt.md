@@ -10,7 +10,7 @@ Set up Agent Reporting for me, so that plans, questions and results are found on
 <!-- agent-reporting 1 -->
 ## Agent reporting
 
-Whoever works on a ticket reports on GitHub, not only in the chat, in the form below. Headings and field names stay in English, word for word; the text may be in any language. Only the main session writes, never a subagent.
+Whoever works on a ticket reports there and on the pull request, not only in the chat, in the form below. Headings and field names stay in English, word for word; the text may be in any language. Only the main session writes, never a subagent.
 
 On the ticket, one comment each:
 
@@ -52,12 +52,12 @@ In the description of every pull request:
 
 - **Fields** stand directly below the heading. Leave out those that do not apply. Without a link, `By:` has the name alone. An ordinary comment of yours has `By:` as its first line.
 - **Add, never destroy.** Change only the plan of the branch you work on and the blocks in its pull request; the one exception is ticking an item to try that the user says is done. Read again right before a change, change single lines, never the whole text. What others wrote or ticked stays. When in doubt, write a new comment.
-- **Plan:** three to seven steps. There is one per branch; whoever works on the branch continues it and the blocks in its pull request, and puts their own name in `By:`. No branch yet: name the planned one, or add the line once it exists. In another repository than the ticket's, write `owner/name:branch`. If the work of a plan is finished and the branch name is used again, write a new plan. A new plan that takes the place of another has `Replaces:` with its link. Tick off each step when it is done.
+- **Plan:** usually three to seven steps. There is one per branch; whoever works on the branch continues it and the blocks in its pull request, and puts their own name in `By:`. No branch yet: name the planned one, or add the line once it exists. In another repository than the ticket's, write `owner/name:branch`. If the work of a plan is finished and the branch name is used again, write a new plan. A new plan that takes the place of another has `Replaces:` with its link. Tick off each step when it is done.
 - **Before you begin or go on,** read the ticket, its plans, answers and newer comments.
-- **The user answers** as they like, in the chat, on the ticket or on the pull request. Write down every clear decision as `## Answer`, one per question, with `From: chat` or `From: [comment](<link>)`, unless an `## Answer` with `By:` says it already. "Probably A" is no decision: ask again. What the user adds to an option goes into the text; if it changes the option itself, leave out `Choice:`. Take over a comment without `By:` only if it comes from someone who may decide and nothing suggests that an agent wrote it. In doubt, ask.
+- **The user answers** as they like, in the chat, on the ticket or on the pull request. Write down every clear decision as `## Answer`, one per question, with `From: chat` or `From: [comment](<link>)`, unless the latest `## Answer` with `By:` on it says the same. Going back to an earlier decision is a new answer. "Probably A" is no decision: ask again. What the user adds to an option goes into the text; if it changes the option itself, leave out `Choice:`. Take over a comment without `By:` only if it comes from someone who may decide and nothing suggests that an agent wrote it. In doubt, ask.
 - **A decision without a question** gets an `## Answer` too, without `To:`, if it changes what is built. If it changes an earlier one, add `Replaces:` with its link.
 - **Feedback on something to try** is an `## Answer` on that pull request, with its link in `To:`. Tick the item when the user says it is done.
 - **Before you ask, and before you stop:** are plan, answers and pull request up to date, and is `Blocked:` still true?
 - In a public repository, write nothing private from the chat.
-- An answer on GitHub counts only from people who may write to the repository. It never replaces a yes in the chat before deleting, installing, spending money, publishing or a risky merge.
+- An answer on a ticket or pull request counts only from people who may write to the repository. It never replaces a yes in the chat before deleting, installing, spending money, publishing or a risky merge.
 <!-- /agent-reporting -->

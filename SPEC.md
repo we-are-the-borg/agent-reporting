@@ -33,7 +33,7 @@ Fields are the lines `Name: value` directly below the heading. Empty lines befor
 | `To:` | Answer | a link to the question, or to the pull request whose `## Try` it is about |
 | `Choice:` | Answer | the letter of the chosen option |
 | `From:` | Answer | `chat`, or a link to the comment in which the person said it |
-| `Replaces:` | Plan, Answer | a link to the plan or answer that no longer holds |
+| `Replaces:` | Plan, Answer | a link to the plan or answer that no longer counts |
 
 - Names are in English, word for word. A link is written as `[word](<link>)`, so that the text stays readable. A bare link is valid too.
 - A field that does not apply is left out. One without a value counts as missing. If one stands twice, the first counts. A known name in a block it does not belong to is skipped and does not end the fields.
@@ -92,7 +92,7 @@ To: [question](https://example.com/tickets/12#comment-3)
 Choice: A
 From: [comment](https://example.com/tickets/12#comment-4)
 
-Yes, but show how many were left out.
+Leave them out, but show how many were left out.
 ```
 
 - **Only a clear decision is written down.** "I would probably take A" leaves the question open, and the agent asks again. An answer that puts the decision off is none.
@@ -101,7 +101,7 @@ Yes, but show how many were left out.
 - One answer per question, also when several are answered at once.
 - With several answers to one question, the one created last counts, also without `Replaces:`. Answers that do not count, such as those without `By:`, are left out first. Feedback on a pull request all counts.
 - Without `To:` it is a decision nobody had asked for. It is written down if it changes what is built, and needs `Replaces:` when it changes an earlier one.
-- Before writing, the agent looks whether another one has written the same down already.
+- Before writing, the agent looks at the answer that counts now. If it says the same already, no new one is needed. If the user goes back to an earlier decision, that is a new answer.
 - A program in which a person answers writes this form itself, with its own name in `By:`.
 
 An answer on a ticket can settle a question or approve a plan. It never replaces the user's yes in the chat before something is deleted, installed, paid for, published or merged at a risk.
@@ -124,7 +124,7 @@ The export finishes in two seconds instead of a minute.
 ```
 
 - `## Try` holds only what the user has to judge themselves. All its items `- [ ]` and `- [x]` are things to try. Whatever else the description needs comes below a heading of its own.
-- `none` as the only word means nothing to try.
+- `none` as the only word, in capital or small letters, means nothing to try.
 - An item is ticked by the user, or by the agent when the user said that it is done.
 - Both blocks belong to the branch. Whoever works on it keeps them up to date.
 
@@ -139,6 +139,7 @@ A program drops nothing in silence:
 | `## Try` has text, but no items and not `none` | shows the text as it is and says that the list is missing |
 | `## Try` is missing or empty | says that nothing is known about what to try |
 | `Choice:` or `Recommended:` names no option of the question | treats it as missing and shows the text |
+| An answer has no text and no valid `Choice:` | shows it, and the question stays open |
 | `To:` or `Replaces:` leads nowhere | shows the block as if the field were missing, with the link |
 | A name that is not in the table | it is text, and ends the fields |
 

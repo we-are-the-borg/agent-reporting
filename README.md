@@ -6,7 +6,7 @@ A convention for how coding agents report their work on tickets and pull request
 
 ## Why
 
-Coding agents work for hours, at night, several at once, on a laptop or in the cloud. What they plan, ask and finish stands in a chat that nobody reads afterwards, and each tool has its own.
+Coding agents work for hours, at night, several at once, on a laptop or in the cloud. What they plan, ask and finish stays buried in a chat that nobody reads afterwards, and each tool has its own.
 
 The ticket and the pull request are where everybody looks anyway. So agents report there, in a form that people read easily and programs can find:
 
@@ -31,7 +31,7 @@ Should the export also hold archived customers?
 - **B**: yes, with a column that says so.
 ```
 
-You answer as you like, there or in the chat: "fine, but show how many were left out". The agent writes it down, so that the next one finds it:
+You answer as you like, there or in the chat: "fine, leave them out, but show how many". The agent writes it down, so that the next one finds it:
 
 ```markdown
 ## Answer
@@ -40,7 +40,7 @@ To: [question](https://example.com/tickets/12#comment-3)
 Choice: A
 From: chat
 
-Yes, but show how many were left out.
+Leave them out, but show how many were left out.
 ```
 
 Agents write in this fixed form, people never have to. And agents only add: what somebody else wrote stays.
