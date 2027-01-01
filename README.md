@@ -53,12 +53,13 @@ It is plain Markdown. It needs no service, no account and no tool of ours.
 
 **In many at once:** take the text in [`prompt.md`](prompt.md), put your repositories in place of `{repositories}`, one per line, and their owners in place of `{owners}`. Give it once to one agent on your computer. It opens a pull request with the rule in each repository and merges nothing. It also adds the rule to your own instructions on that computer, such as `~/.claude/CLAUDE.md`, so that it holds in new repositories too.
 
-The skill `ticket-notes` of the [grmlin plugin](https://github.com/grmlin/agent-skills) still writes the first draft of this format. It follows when this version has settled.
+**In your own skills and workflows:** see [`INTEGRATE.md`](INTEGRATE.md).
 
 ## What is here
 
 - [`rule.md`](rule.md): the rule for agents, for one repository
 - [`prompt.md`](prompt.md): the same rule with the steps for many repositories
+- [`INTEGRATE.md`](INTEGRATE.md): how to build the format into your own skills, workflows and programs
 - [`SPEC.md`](SPEC.md): the format, for those who write a program that reads or writes it
 
 ## What it is not
