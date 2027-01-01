@@ -37,7 +37,7 @@ It is plain Markdown. It needs no service, no account and no tool of ours.
 
 The agent adds the rule to your own instructions on that computer, such as `~/.claude/CLAUDE.md`, and opens a pull request with it in each repository. It merges nothing.
 
-With the [grmlin plugin](https://github.com/grmlin/agent-skills), its skill `ticket-notes` writes these blocks where a repository's workflow profile has a section `## Ticket notes`. Then the text is not needed there.
+With the [grmlin plugin](https://github.com/grmlin/agent-skills), its skill `ticket-notes` writes these blocks where a repository's workflow profile has a section `## Ticket notes` that is not `off`. Then the text is not needed there.
 
 ## What is here
 
