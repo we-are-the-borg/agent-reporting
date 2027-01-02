@@ -12,7 +12,7 @@ Set up Agent Reporting for me, so that plans, questions and results are found on
 
 Whoever works on a ticket reports there and on the pull request, not only in the chat, in the form below. Headings and field names stay in English, word for word; the text may be in any language. Only the main session writes, never a subagent.
 
-On the ticket, each plan and each question in a comment of its own. Without a ticket, on the pull request once it is open:
+On the ticket, each plan and each question in a comment of its own. Without a ticket, in comments on the pull request once it is open:
 
     ## Plan
     By: [<agent>](<link to your session>)
