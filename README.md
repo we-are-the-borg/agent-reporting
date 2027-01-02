@@ -66,6 +66,12 @@ It is plain Markdown. It needs no service, no account and no tool of ours.
 
 It says only what another program has to be able to read. How to write a good ticket, how to review and when to merge is up to each team.
 
+## What else there is
+
+[issue-spec](https://github.com/higress-group/issue-spec) comes closest: it also puts questions and answers on GitHub issues, as part of a way of working with proposals and designs, and with a program of its own that writes them. [Linear](https://linear.app/developers/agent-interaction) has plans and questions of agents inside its product. [Beads](https://github.com/gastownhall/beads) is a memory and a list of tasks for agents. [Agent Work Record](https://github.com/Background-Craft/agent-work-record) and [Agent Trace](https://agent-trace.dev) look at the work afterwards: who allowed and accepted it, and which code came from an agent.
+
+Agent Reporting is only the form of what people read and answer during the work. It can stand beside any of them.
+
 ## Licence
 
 [MIT](LICENSE)
