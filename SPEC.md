@@ -23,7 +23,7 @@ What agents write on tickets and pull requests, and how a program reads it. *Tic
 
 ## Fields
 
-Fields are the lines `Name: value` directly below the heading. A name is one word of the letters A to Z that begins with a capital, followed by a colon and a space. The first field has a name from the table; empty lines before it do not matter. The fields end at the first empty line, or at the first line that does not have this form. After that everything is text, also a line such as `Note: …`.
+Fields are the lines `Name: value` directly below the heading. A name is one word of the letters A to Z that begins with a capital, then a colon, then a space or the end of the line. The first field has a name from the table; empty lines before it do not matter. The fields end at the first empty line, or at the first line that does not have this form. After that everything is text, also a line such as `Note: …`.
 
 | Field | In | Value |
 |---|---|---|

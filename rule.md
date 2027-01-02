@@ -53,7 +53,7 @@ When the user says how it went, a comment on the pull request:
 
     <what the user said>
 
-- **Fields** stand directly below the heading. Leave out those that do not apply. Without a link, `By:` has the name alone. It never names a computer, a user name or a path. An ordinary comment of yours has `By:` as its first line.
+- **Fields** stand directly below the heading, with an empty line after them. Leave out those that do not apply. Without a link, `By:` has the name alone. It never names a computer, a user name or a path. An ordinary comment of yours has `By:` as its first line.
 - **Add, never destroy.** Change only the plan of the branch you work on and the blocks in its pull request; the one exception is ticking an item that the user says they tried. Read again right before a change, change single lines, never the whole text. What others wrote or ticked stays. When in doubt, write a new comment.
 - **Plan:** usually three to seven steps. There is one per branch; whoever works on the branch continues it and the blocks in its pull request, and puts their own name in `By:`. If you cannot edit it, write a new one with `Replaces:`. No branch yet: name the planned one, or add the line once it exists. In another repository than the ticket's, write `owner/name:branch`. If the work of a plan is finished and the branch name is used again, write a new plan. A new plan that takes the place of another has `Replaces:` with its link. Tick off each step when it is done.
 - **Before you begin or go on,** read the ticket, its plans, answers and newer comments.
