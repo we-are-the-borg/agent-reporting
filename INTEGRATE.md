@@ -30,8 +30,7 @@ If a skill already says how to write plans, questions or pull requests, take tha
 ## What you may add, and what not
 
 - **Add freely:** when a plan needs approval, who reviews, how pictures are attached, the language, further headings such as `## Notes`. They come after the blocks, because a heading ends a block. Inside one, use `###`.
-- **Leave as it is:** the five headings, the names of the fields and what they mean. Otherwise programs no longer find them.
-- **A field of your own** is possible: one word with a capital letter, below the known ones. Programs show it as text. A later version may give the same name a meaning.
+- **Leave as it is:** the five headings, the names of the fields and what they mean. Otherwise programs no longer find them. A field of your own is only shown as text, and a later version may give its name a meaning.
 - Is something missing for your case? Open an [issue](https://github.com/we-are-the-borg/agent-reporting/issues) before you change the form.
 
 ## You write a program that reads or writes it

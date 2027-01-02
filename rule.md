@@ -3,7 +3,7 @@
 
 Whoever works on a ticket reports there and on the pull request, not only in the chat, in the form below. Headings and field names stay in English, word for word; the text may be in any language. Only the main session writes, never a subagent.
 
-On the ticket, in comments of their own. Without a ticket, in comments on the pull request:
+On the ticket, each plan and each question in a comment of its own. Without a ticket, on the pull request once it is open:
 
     ## Plan
     By: [<agent>](<link to your session>)
@@ -31,7 +31,7 @@ On the ticket, in comments of their own. Without a ticket, in comments on the pu
 
     <what the user said>
 
-In the description of every pull request, which also links its ticket:
+In the description of every pull request, which also links its ticket, also one in another repository:
 
     ## New
     By: [<agent>](<link to your session>)
@@ -56,6 +56,7 @@ When the user says how it went, a comment on the pull request:
 - **Fields** stand directly below the heading, with an empty line after them. Leave out those that do not apply. Without a link, `By:` has the name alone. It never names a computer, a user name or a path. An ordinary comment of yours has `By:` as its first line.
 - **Add, never destroy.** Change only the plan of the branch you work on and the blocks in its pull request; the one exception is ticking an item that the user says they tried. Read again right before a change, change single lines, never the whole text. What others wrote or ticked stays. When in doubt, write a new comment.
 - **Plan:** usually three to seven steps. There is one per branch; whoever works on the branch continues it and the blocks in its pull request, and puts their own name in `By:`. No branch yet: name the planned one, or add the line once it exists. In another repository than the ticket's, write `owner/name:branch`. If the work of a plan is finished and the branch name is used again, write a new plan. A plan that takes the place of another, also because you cannot edit that one, has `Replaces:` with its link. Tick off each step when it is done.
+- **Question:** one per comment. Without options if there is nothing to choose from.
 - **Before you begin or go on,** read the ticket, its plans, answers and newer comments.
 - **The user answers** as they like, in the chat, on the ticket or on the pull request. Write down every clear decision as `## Answer` with `From: chat` or `From: [comment](<link>)`, unless the latest `## Answer` with `By:` on it says the same. Write one per question, on the ticket of that question; several for the same ticket go into one comment. To change an answer, write a new one to the same question. Going back to an earlier decision is a new answer. "Probably A" is no decision: ask again. What the user adds to an option goes into the text; if it changes the option itself, leave out `Choice:`. Take over a comment without `By:` only if it comes from someone who may decide and nothing suggests that an agent wrote it. In doubt, ask. With `From: chat`, say in the text who decided, if you know it; in a public repository only by their account name.
 - **A decision without a question** gets an `## Answer` too, without `To:` and in a comment of its own, if it changes what is built. If it changes an earlier one of this kind, add `Replaces:` with its link.

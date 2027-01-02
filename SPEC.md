@@ -13,7 +13,7 @@ What agents write on tickets and pull requests, and how a program reads it. [`ex
 - A block begins with one of the headings `## Plan`, `## Question`, `## Answer`, `## New`, `## Try`, word for word and always in English. The text may be in any language.
 - A heading is a line that begins with `#` or `##` and a space. A line underlined with `---` or `===` is none.
 - A block ends at the next heading, or at the end of the text. `###` still belongs to it.
-- Inside a code block, a quote or an HTML comment nothing counts: no heading, no field, no list item. An HTML comment is not part of the text either.
+- Inside a code block, a quote or an HTML comment nothing counts: no heading, no field, no list item. An HTML comment is read as if it were not there.
 - A list item may also begin with `*` or `+`, be indented, and have `[X]` for done.
 - If a heading stands twice in one text, the first one counts. Only `## Answer` may stand there several times, each with its own fields, and all of them count.
 - Lines at the end in which a tool names itself ("Generated with …") or that hold only a link to its session are not part of the text.
@@ -113,12 +113,10 @@ Leave them out, but show how many were left out.
 ```
 
 - **Only a clear decision is written down.** "I would probably take A" leaves the question open, and the agent asks again. An answer that puts the decision off is none.
-- The agent may take over a free comment if it comes from someone who may decide and nothing suggests that an agent wrote it. In doubt it asks.
 - The text says what the person said. A program shows it wherever it shows the choice, because it may hold a condition. If it changes the option itself, `Choice:` is left out.
 - One `## Answer` per question. Several go into one comment, so that they arrive together. An answer stands where its question stands; a set for several tickets is one comment on each.
 - With several answers to one question, the one created last counts, within one comment the one furthest down. Answers that do not count, such as those without `By:`, are left out first. Whoever changes an answer names the question in `To:` again.
 - Without `To:` it is a decision nobody had asked for. It is written down if it changes what is built, and needs `Replaces:` when it changes an earlier one. It stands alone in its comment, so that a link leads to it.
-- Before writing, the agent looks at the answer that counts now. If it says the same already, no new one is needed. If the user goes back to an earlier decision, that is a new answer.
 - A program in which a person answers writes this form itself, with its own name in `By:`.
 
 **A question that no longer matters** is closed by an `## Answer` with `Withdrawn:`. The question itself stays as it is.
@@ -173,7 +171,7 @@ The export finishes in two seconds instead of a minute.
 
 - `## Try` holds only what the user has to judge themselves. All its items `- [ ]` and `- [x]` are things to try. Whatever else the description needs comes below a heading of its own.
 - Items differ in their words, so that a quote fits only one.
-- `none` as the only word, in capital or small letters, means nothing to try.
+- `none` as the only word, in capital or small letters, with or without a full stop, means nothing to try.
 - A tick means tried, not that it worked. The user ticks an item, or the agent when the user said that they tried it, also after the merge.
 - After a fix the agent adds a new item that says what to try again. The old one stays.
 - Both blocks belong to the branch. Whoever works on it keeps them up to date.
@@ -184,17 +182,17 @@ A program drops nothing in silence:
 
 | Case | What it does |
 |---|---|
+| `## New` or `## Try` stands in a comment, or another block in a description | shows it and says so, and it does not count |
 | A block other than `## Answer` stands twice in one text | shows the second one too and says that it does not count |
 | `By:` is missing | says that the origin is unknown. An answer does not count, the other blocks are read as usual |
 | It cannot be found out whether the account may write | shows the text and says so, and it does not count |
 | `## Try` has text, but no items and not `none` | shows the text as it is and says that the list is missing |
 | `## Try` is missing or empty | says that nothing is known about what to try |
 | `Choice:` or `Recommended:` names no option of the question | treats it as missing and shows the text |
-| An answer to a question has no text, no valid `Choice:` and no `Withdrawn:` | shows it, and it does not count |
-| `Withdrawn:` stands in an answer without a question | shows it, and it decides nothing |
+| An answer has no text and no valid `Choice:`, `Result:` or `Withdrawn:` | shows it, and it does not count |
 | `Result:` has another value, or stands in an answer that is not about a pull request | treats `Result:` as missing and shows the text |
 | A quote fits no item to try, or several | shows the feedback with the pull request; its result counts for no item, and not for the pull request as a whole |
-| `To:` leads nowhere | shows the answer with the link, and it does not count |
+| `To:` leads nowhere, or to something that is neither a question nor a pull request | shows the answer with the link, and it does not count |
 | `Replaces:` leads nowhere, to an answer to a question, or to a comment with several answers | shows the block as if the field were missing, with the link |
 
 ## The rule in a repository
@@ -212,7 +210,7 @@ The two numbers are the version of the format. A program can read from them whet
 - The second number goes up when something is added that older programs can skip, the first when they would read something wrongly.
 - A release of this repository has three numbers, such as `v1.0.0`. The first two are those of the format. The third is for wording and examples, and never asks for a new copy of the rule.
 - What holds for a text is the version in the repository that holds it. Without a marker, a program reads by the version it follows.
-- With a higher second number a program reads on as usual. With a higher first number, or a marker it cannot read, it shows the blocks as text and says that it does not know this version. It then counts nothing as a decision or a result, and writes no blocks there.
+- With a higher second number a program reads on as usual. With a higher first number, or a marker it cannot read, it shows the blocks as text and says that it does not know this version. It then reads nothing out of them, no question, decision or result, and writes no blocks there.
 
 ## The text for many repositories
 

@@ -42,7 +42,7 @@ To: [question](https://example.com/tickets/12#comment-3)
 Choice: A
 From: chat
 
-Leave them out, but show how many were left out.
+Anna: leave them out, but show how many were left out.
 ```
 
 Agents write in this fixed form, people never have to. And agents only add: what somebody else wrote stays.

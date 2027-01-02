@@ -71,7 +71,8 @@
       },
       {
         "link": "https://example.com/pulls/5",
-        "try": "unknown"
+        "try": "unknown",
+        "new": "Fewer questions."
       }
     ],
     "shown": [

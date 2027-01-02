@@ -1,5 +1,5 @@
 {
-  "about": "An agent writes down what somebody said in a free comment. The text may hold a condition.",
+  "about": "An agent writes down what somebody said in a free comment. The text may hold a condition. The line in which a tool names itself is not part of it.",
   "version": "1.0",
   "texts": [
     {
