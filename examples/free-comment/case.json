@@ -1,0 +1,31 @@
+{
+  "about": "A free comment is never counted, however clear it is. The question stays open.",
+  "version": "1.0",
+  "texts": [
+    {
+      "file": "question.md",
+      "link": "https://example.com/tickets/12#comment-3",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T09:00:00Z"
+    },
+    {
+      "file": "free.md",
+      "link": "https://example.com/tickets/12#comment-4",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T10:00:00Z"
+    }
+  ],
+  "expected": {
+    "questions": [
+      {
+        "link": "https://example.com/tickets/12#comment-3",
+        "state": "open",
+        "answer": null
+      }
+    ]
+  }
+}

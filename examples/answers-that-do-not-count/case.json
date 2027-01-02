@@ -1,0 +1,81 @@
+{
+  "about": "The last answer that counts wins. One without By, one from an account that may not write and an empty one do not count. A question without By is read as usual.",
+  "version": "1.0",
+  "texts": [
+    {
+      "file": "question.md",
+      "link": "https://example.com/tickets/12#comment-3",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T09:00:00Z"
+    },
+    {
+      "file": "first.md",
+      "link": "https://example.com/tickets/12#comment-4",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T10:00:00Z"
+    },
+    {
+      "file": "second.md",
+      "link": "https://example.com/tickets/12#comment-5",
+      "in": "comment",
+      "account": "ben",
+      "mayWrite": true,
+      "created": "2027-02-01T11:00:00Z"
+    },
+    {
+      "file": "no-by.md",
+      "link": "https://example.com/tickets/12#comment-6",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T12:00:00Z"
+    },
+    {
+      "file": "stranger.md",
+      "link": "https://example.com/tickets/12#comment-7",
+      "in": "comment",
+      "account": "visitor",
+      "mayWrite": false,
+      "created": "2027-02-01T13:00:00Z"
+    },
+    {
+      "file": "empty.md",
+      "link": "https://example.com/tickets/12#comment-8",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T14:00:00Z"
+    }
+  ],
+  "expected": {
+    "questions": [
+      {
+        "link": "https://example.com/tickets/12#comment-3",
+        "state": "answered",
+        "answer": {
+          "link": "https://example.com/tickets/12#comment-5",
+          "choice": "B"
+        },
+        "by": null
+      }
+    ],
+    "shown": [
+      {
+        "link": "https://example.com/tickets/12#comment-6",
+        "why": "origin unknown"
+      },
+      {
+        "link": "https://example.com/tickets/12#comment-7",
+        "why": "may not write"
+      },
+      {
+        "link": "https://example.com/tickets/12#comment-8",
+        "why": "says nothing"
+      }
+    ]
+  }
+}

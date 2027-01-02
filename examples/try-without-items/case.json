@@ -1,0 +1,85 @@
+{
+  "about": "Nothing to try, a text without a list, and no block at all or an empty one are three different things. New stands twice, and the first counts.",
+  "version": "1.0",
+  "texts": [
+    {
+      "file": "none.md",
+      "link": "https://example.com/pulls/1",
+      "in": "description",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T09:00:00Z"
+    },
+    {
+      "file": "no-list.md",
+      "link": "https://example.com/pulls/2",
+      "in": "description",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T10:00:00Z"
+    },
+    {
+      "file": "missing.md",
+      "link": "https://example.com/pulls/3",
+      "in": "description",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T11:00:00Z"
+    },
+    {
+      "file": "stranger.md",
+      "link": "https://example.com/pulls/4",
+      "in": "description",
+      "account": "visitor",
+      "mayWrite": false,
+      "created": "2027-02-01T12:00:00Z"
+    },
+    {
+      "file": "template.md",
+      "link": "https://example.com/pulls/5",
+      "in": "description",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T13:00:00Z"
+    }
+  ],
+  "expected": {
+    "pulls": [
+      {
+        "link": "https://example.com/pulls/1",
+        "new": "Faster.",
+        "try": "none"
+      },
+      {
+        "link": "https://example.com/pulls/2",
+        "try": "no list"
+      },
+      {
+        "link": "https://example.com/pulls/3",
+        "try": "unknown"
+      },
+      {
+        "link": "https://example.com/pulls/4",
+        "new": "A correction.",
+        "try": "items",
+        "items": [
+          {
+            "text": "Is the word right now?",
+            "tried": false
+          }
+        ]
+      },
+      {
+        "link": "https://example.com/pulls/5",
+        "try": "unknown",
+        "new": "Fewer questions."
+      }
+    ],
+    "shown": [
+      {
+        "link": "https://example.com/pulls/1",
+        "why": "stands twice"
+      }
+    ]
+  }
+}

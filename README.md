@@ -2,7 +2,7 @@
 
 A convention for how coding agents report their work on tickets and pull requests: the plan, questions, answers, what is new and what to try.
 
-**Status: draft.** Version 1 is being tried out and will change. What is still to be done is in the [issues](https://github.com/we-are-the-borg/agent-reporting/issues).
+**Status: draft.** Version 1.0 is being tried out and can still change. What is still to be done is in the [issues](https://github.com/we-are-the-borg/agent-reporting/issues).
 
 ## Why
 
@@ -14,9 +14,11 @@ The ticket and the pull request are where everybody looks anyway. So agents repo
 |---|---|---|
 | `## Plan` | ticket | what will be different, and the steps, ticked off as they are done |
 | `## Question` | ticket | one question with options and a recommendation |
-| `## Answer` | ticket or pull request | what the user decided, also when they said it in the chat |
+| `## Answer` | ticket or pull request | what the user decided or found when trying, also when they said it in the chat |
 | `## New` | pull request | what one can now do or see |
 | `## Try` | pull request | what the user should try for themselves |
+
+Without a ticket, all of it goes on the pull request.
 
 On a ticket it looks like this. The agent asks:
 
@@ -40,7 +42,7 @@ To: [question](https://example.com/tickets/12#comment-3)
 Choice: A
 From: chat
 
-Leave them out, but show how many were left out.
+Anna: leave them out, but show how many were left out.
 ```
 
 Agents write in this fixed form, people never have to. And agents only add: what somebody else wrote stays.
@@ -61,10 +63,17 @@ It is plain Markdown. It needs no service, no account and no tool of ours.
 - [`prompt.md`](prompt.md): the same rule with the steps for many repositories
 - [`INTEGRATE.md`](INTEGRATE.md): how to build the format into your own skills, workflows and programs
 - [`SPEC.md`](SPEC.md): the format, for those who write a program that reads or writes it
+- [`examples/`](examples/README.md): texts and what a program reads in them, to test a reader with
 
 ## What it is not
 
 It says only what another program has to be able to read. How to write a good ticket, how to review and when to merge is up to each team.
+
+## What else there is
+
+[issue-spec](https://github.com/higress-group/issue-spec) comes closest: it also puts questions and answers on GitHub issues, as part of a way of working with proposals and designs, and with a program of its own that writes them. [Linear](https://linear.app/developers/agent-interaction) has plans and questions of agents inside its product. [Beads](https://github.com/gastownhall/beads) is a memory and a list of tasks for agents. [Agent Work Record](https://github.com/Background-Craft/agent-work-record) and [Agent Trace](https://agent-trace.dev) look at the work afterwards: who allowed and accepted it, and which code came from an agent.
+
+Agent Reporting is only the form of what people read and answer during the work. It can stand beside any of them.
 
 ## Licence
 

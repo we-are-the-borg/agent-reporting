@@ -1,0 +1,62 @@
+{
+  "about": "A choice that names no option counts as missing, and the text decides. Without text the question stays open.",
+  "version": "1.0",
+  "texts": [
+    {
+      "file": "question-1.md",
+      "link": "https://example.com/tickets/12#comment-3",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T09:00:00Z"
+    },
+    {
+      "file": "question-2.md",
+      "link": "https://example.com/tickets/12#comment-4",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T10:00:00Z"
+    },
+    {
+      "file": "answer-1.md",
+      "link": "https://example.com/tickets/12#comment-5",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T11:00:00Z"
+    },
+    {
+      "file": "answer-2.md",
+      "link": "https://example.com/tickets/12#comment-6",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T12:00:00Z"
+    }
+  ],
+  "expected": {
+    "questions": [
+      {
+        "link": "https://example.com/tickets/12#comment-3",
+        "state": "answered",
+        "answer": {
+          "link": "https://example.com/tickets/12#comment-5",
+          "choice": null,
+          "text": "Only those of this year."
+        }
+      },
+      {
+        "link": "https://example.com/tickets/12#comment-4",
+        "state": "open",
+        "answer": null
+      }
+    ],
+    "shown": [
+      {
+        "link": "https://example.com/tickets/12#comment-6",
+        "why": "says nothing"
+      }
+    ]
+  }
+}

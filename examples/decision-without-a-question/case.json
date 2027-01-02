@@ -1,0 +1,49 @@
+{
+  "about": "Nobody had asked. A later decision replaces it. An answer whose link leads nowhere is no decision.",
+  "version": "1.0",
+  "texts": [
+    {
+      "file": "first.md",
+      "link": "https://example.com/tickets/12#comment-3",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T09:00:00Z"
+    },
+    {
+      "file": "second.md",
+      "link": "https://example.com/tickets/12#comment-4",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T10:00:00Z"
+    },
+    {
+      "file": "leads-nowhere.md",
+      "link": "https://example.com/tickets/12#comment-5",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T11:00:00Z"
+    }
+  ],
+  "expected": {
+    "decisions": [
+      {
+        "link": "https://example.com/tickets/12#comment-3",
+        "counts": false
+      },
+      {
+        "link": "https://example.com/tickets/12#comment-4",
+        "counts": true,
+        "text": "The export goes into the menu."
+      }
+    ],
+    "shown": [
+      {
+        "link": "https://example.com/tickets/12#comment-5",
+        "why": "leads nowhere"
+      }
+    ]
+  }
+}

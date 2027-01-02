@@ -1,0 +1,107 @@
+{
+  "about": "Of two results for one item the last counts. One came before the last push. One is about the pull request as a whole. A tick says nothing about the result. One from an account that may not write does not count.",
+  "version": "1.0",
+  "texts": [
+    {
+      "file": "description.md",
+      "link": "https://example.com/pulls/15",
+      "in": "description",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T09:00:00Z"
+    },
+    {
+      "file": "first.md",
+      "link": "https://example.com/pulls/15#comment-1",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T10:00:00Z"
+    },
+    {
+      "file": "second.md",
+      "link": "https://example.com/pulls/15#comment-2",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T11:00:00Z"
+    },
+    {
+      "file": "whole.md",
+      "link": "https://example.com/pulls/15#comment-3",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T12:00:00Z"
+    },
+    {
+      "file": "stranger.md",
+      "link": "https://example.com/pulls/15#comment-4",
+      "in": "comment",
+      "account": "visitor",
+      "mayWrite": false,
+      "created": "2027-02-01T13:00:00Z"
+    }
+  ],
+  "pushed": {
+    "https://example.com/pulls/15": "2027-02-01T10:30:00Z"
+  },
+  "expected": {
+    "pulls": [
+      {
+        "link": "https://example.com/pulls/15",
+        "new": "The export finishes in two seconds.",
+        "try": "items",
+        "items": [
+          {
+            "text": "Does the file open?",
+            "tried": true,
+            "result": "works",
+            "newerCommits": false
+          },
+          {
+            "text": "Are the umlauts right?",
+            "tried": true,
+            "result": "fails",
+            "newerCommits": true
+          },
+          {
+            "text": "Is the button easy to find?",
+            "tried": false,
+            "result": null
+          }
+        ],
+        "result": "works",
+        "feedback": [
+          {
+            "link": "https://example.com/pulls/15#comment-1",
+            "item": "Does the file open?",
+            "result": "fails"
+          },
+          {
+            "link": "https://example.com/pulls/15#comment-1",
+            "item": "Are the umlauts right?",
+            "result": "fails"
+          },
+          {
+            "link": "https://example.com/pulls/15#comment-2",
+            "item": "Does the file open?",
+            "result": "works"
+          },
+          {
+            "link": "https://example.com/pulls/15#comment-3",
+            "item": null,
+            "result": "works",
+            "text": "Feels much faster."
+          }
+        ]
+      }
+    ],
+    "shown": [
+      {
+        "link": "https://example.com/pulls/15#comment-4",
+        "why": "may not write"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Use it in your own skills, workflows and programs
 
-The format does not depend on a plugin or a way of working. Take it, and keep your own process. Version 1 is still a draft and will change.
+The format does not depend on a plugin or a way of working. Take it, and keep your own process. Version 1.0 is still a draft and can change.
 
 ## Your agents have skills or commands of their own
 
@@ -19,6 +19,8 @@ If a skill already says how to write plans, questions or pull requests, take tha
 | finishes a step | ticks it off |
 | needs a decision | writes `## Question`, and goes on with what does not depend on it |
 | gets an answer, wherever | writes `## Answer` |
+| finds that a question no longer matters | writes `## Answer` with `Withdrawn:` |
+| hears how something to try went | writes `## Answer` with `Result:` on the pull request |
 | opens or updates a pull request | writes or updates `## New` and `## Try` |
 | cannot go on | sets `Blocked:` |
 | stops | checks that all of it is up to date |
@@ -28,19 +30,19 @@ If a skill already says how to write plans, questions or pull requests, take tha
 ## What you may add, and what not
 
 - **Add freely:** when a plan needs approval, who reviews, how pictures are attached, the language, further headings such as `## Notes`. They come after the blocks, because a heading ends a block. Inside one, use `###`.
-- **Leave as it is:** the five headings, the names of the fields and what they mean. Otherwise programs no longer find them. A field of your own is read as text and ends the fields, so those below it are lost.
+- **Leave as it is:** the five headings, the names of the fields and what they mean. Otherwise programs no longer find them. A field of your own is only shown as text, and a later version may give its name a meaning.
 - Is something missing for your case? Open an [issue](https://github.com/we-are-the-borg/agent-reporting/issues) before you change the form.
 
 ## You write a program that reads or writes it
 
-[`SPEC.md`](SPEC.md) says what counts, and what to do with a block that does not follow the form.
+[`SPEC.md`](SPEC.md) says what counts, and what to do with a block that does not follow the form. [`examples/`](examples/README.md) holds texts and what a program should read in them.
 
 ## Say that you follow it
 
-One line in your README is enough: "Follows [Agent Reporting](https://github.com/we-are-the-borg/agent-reporting), version 1 (draft)." You may copy the texts, see the [licence](LICENSE).
+One line in your README is enough: "Follows [Agent Reporting](https://github.com/we-are-the-borg/agent-reporting), version 1.0 (draft)." You may copy the texts, see the [licence](LICENSE).
 
 ## Who uses it
 
-- [grmlin/agent-skills](https://github.com/grmlin/agent-skills), a personal plugin: an example of a skill built on the format. It still writes the first draft.
+- [grmlin/agent-skills](https://github.com/grmlin/agent-skills), a personal plugin: an example of a skill built on the format. It follows the rule in a repository's `AGENTS.md`.
 
 Yours is missing? Add a line by pull request.

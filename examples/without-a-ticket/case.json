@@ -1,0 +1,51 @@
+{
+  "about": "Question and answer stand on the pull request, in another language.",
+  "version": "1.0",
+  "texts": [
+    {
+      "file": "description.md",
+      "link": "https://example.com/pulls/15",
+      "in": "description",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T09:00:00Z"
+    },
+    {
+      "file": "question.md",
+      "link": "https://example.com/pulls/15#comment-1",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T10:00:00Z"
+    },
+    {
+      "file": "answer.md",
+      "link": "https://example.com/pulls/15#comment-2",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T11:00:00Z"
+    }
+  ],
+  "expected": {
+    "questions": [
+      {
+        "link": "https://example.com/pulls/15#comment-1",
+        "state": "answered",
+        "text": "Wie soll die Datei heißen?",
+        "answer": {
+          "link": "https://example.com/pulls/15#comment-2",
+          "choice": "B",
+          "text": "kunden.csv, aber mit Datum."
+        }
+      }
+    ],
+    "pulls": [
+      {
+        "link": "https://example.com/pulls/15",
+        "try": "none",
+        "feedback": []
+      }
+    ]
+  }
+}
