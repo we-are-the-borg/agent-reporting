@@ -4,10 +4,10 @@ Set up Agent Reporting for me, so that plans, questions and results are found on
 
 1. My own instructions: add the rule below to the file your tool reads in every project on this computer (Claude Code: ~/.claude/CLAUDE.md, Codex: ~/.codex/AGENTS.md). Add this sentence below its heading: "This applies only in repositories of {owners}." Keep owners that are already named there. If other coding agents on this computer have such a file already, add it there too.
 2. Each repository above: add the rule to AGENTS.md on a new branch from the latest default branch, in a fresh clone or worktree so that nothing I have open is touched, and open a pull request with this change alone. Create AGENTS.md if there is none. If there is a CLAUDE.md of its own, make sure it imports AGENTS.md (`@AGENTS.md`). Do not merge. Remove the clone or worktree afterwards. If nothing is left to change, or a pull request for it is open, open none.
-3. If a file already has a rule between these two markers, or an older one about ticket notes, replace that one. Change nothing else.
+3. If a file already has a rule between these two markers, also with another number, or an older one about ticket notes, replace that one. Change nothing else.
 4. At the end, give me the pull requests and say what did not work.
 
-<!-- agent-reporting 1 -->
+<!-- agent-reporting 1.0 -->
 ## Agent reporting
 
 Whoever works on a ticket reports there and on the pull request, not only in the chat, in the form below. Headings and field names stay in English, word for word; the text may be in any language. Only the main session writes, never a subagent.

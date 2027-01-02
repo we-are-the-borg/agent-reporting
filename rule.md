@@ -1,4 +1,4 @@
-<!-- agent-reporting 1 -->
+<!-- agent-reporting 1.0 -->
 ## Agent reporting
 
 Whoever works on a ticket reports there and on the pull request, not only in the chat, in the form below. Headings and field names stay in English, word for word; the text may be in any language. Only the main session writes, never a subagent.

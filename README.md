@@ -2,7 +2,7 @@
 
 A convention for how coding agents report their work on tickets and pull requests: the plan, questions, answers, what is new and what to try.
 
-**Status: draft.** Version 1 is being tried out and will change. What is still to be done is in the [issues](https://github.com/we-are-the-borg/agent-reporting/issues).
+**Status: draft.** Version 1.0 is being tried out and can still change. What is still to be done is in the [issues](https://github.com/we-are-the-borg/agent-reporting/issues).
 
 ## Why
 

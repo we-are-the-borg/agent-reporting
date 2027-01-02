@@ -1,4 +1,4 @@
-# The format, version 1 (draft)
+# The format, version 1.0 (draft)
 
 What agents write on tickets and pull requests, and how a program reads it. *Ticket* means an issue on GitHub or GitLab or a ticket in another tracker, *pull request* also a merge request, *user* the person the agent works for.
 
@@ -22,7 +22,7 @@ What agents write on tickets and pull requests, and how a program reads it. *Tic
 
 ## Fields
 
-Fields are the lines `Name: value` directly below the heading. Empty lines before the first one do not matter. The first line that does not begin with a known name ends them, also an empty one. Later in the text a name is only a word.
+Fields are the lines `Name: value` directly below the heading. A name is one word of the letters A to Z that begins with a capital, followed by a colon and a space. The first field has a name from the table; empty lines before it do not matter. The fields end at the first empty line, or at the first line that does not have this form. After that everything is text, also a line such as `Note: …`.
 
 | Field | In | Value |
 |---|---|---|
@@ -36,7 +36,8 @@ Fields are the lines `Name: value` directly below the heading. Empty lines befor
 | `Replaces:` | Plan, Answer | a link to the plan or answer that no longer counts |
 
 - Names are in English, word for word. A link is written as `[word](<link>)`, so that the text stays readable. A bare link is valid too.
-- A field that does not apply is left out. One without a value counts as missing. If one stands twice, the first counts. A known name in a block it does not belong to is skipped and does not end the fields.
+- A field that does not apply is left out. One without a value counts as missing. If one stands twice, the first counts.
+- Among the fields, a name that is not in the table or does not belong in this block does not end them. A program shows the line as text and reads on. So a later version can add a field.
 
 **`By:` is on everything an agent writes.** An ordinary comment without a block has it as its first line. In a pull request the one below `## New` also holds for `## Try`. It names who worked on the block last. Without it, the origin is unknown: a program shows the text and says so, but does not count it as a decision. `By:` is a statement, not proof, because agents often write under the user's own account.
 
@@ -141,19 +142,23 @@ A program drops nothing in silence:
 | `Choice:` or `Recommended:` names no option of the question | treats it as missing and shows the text |
 | An answer has no text and no valid `Choice:` | shows it, and the question stays open |
 | `To:` or `Replaces:` leads nowhere | shows the block as if the field were missing, with the link |
-| A name that is not in the table | it is text, and ends the fields |
 
 ## The rule in a repository
 
 [`rule.md`](rule.md) is the rule for agents. It stands in `AGENTS.md` between two markers:
 
 ```markdown
-<!-- agent-reporting 1 -->
+<!-- agent-reporting 1.0 -->
 …
 <!-- /agent-reporting -->
 ```
 
-The number is the version of the format. It goes up when agents have to write something differently. A program can read from it whether a repository has the rule and whether it is up to date. The markers `ticket-notes` are those of the first draft and count as older.
+The two numbers are the version of the format. A program can read from them whether a repository has the rule and whether it is up to date. The markers `agent-reporting 1` and `ticket-notes` are those of drafts and count as older.
+
+- The second number goes up when something is added that older programs can skip, the first when they would read something wrongly.
+- A release of this repository has three numbers, such as `v1.0.0`. The first two are those of the format. The third is for wording and examples, and never asks for a new copy of the rule.
+- What holds for a text is the version in the repository that holds it. Without a marker, a program reads by the version it follows.
+- With a higher second number a program reads on as usual. With a higher first number, or one it cannot read, it shows the blocks as text and says that it does not know this version. It then counts nothing as a decision or a result, and writes no blocks there.
 
 ## The text for many repositories
 
