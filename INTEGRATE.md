@@ -44,6 +44,6 @@ One line in your README is enough: "Follows [Agent Reporting](https://github.com
 
 ## Who uses it
 
-- [grmlin/agent-skills](https://github.com/grmlin/agent-skills), a personal plugin: an example of a skill built on the format. It still writes the first draft.
+- [grmlin/agent-skills](https://github.com/grmlin/agent-skills), a personal plugin: an example of a skill built on the format. It follows the rule in a repository's `AGENTS.md`.
 
 Yours is missing? Add a line by pull request.

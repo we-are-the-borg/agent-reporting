@@ -6,7 +6,7 @@ What agents write on tickets and pull requests, and how a program reads it. *Tic
 
 **Agents write in a fixed form, people write as they like.** A person answers where and how it suits them. The agent reads it and writes it down in the fixed form. Programs evaluate only the fixed form. They show a free comment below an open question, but do not count it as an answer.
 
-**Agents add, they never destroy.** An agent changes only the plan of the branch it works on and the blocks in that branch's pull request; the one exception is ticking an item to try that the user says is done. It reads them again right before a change and changes single lines. What others wrote or ticked stays, and so does a template. A changed decision is a new answer; the old one stays. This is a duty of the agent, not a guarantee: when two change the same text in the same second, the later one wins.
+**Agents add, they never destroy.** An agent changes only the plan of the branch it works on and the blocks in that branch's pull request; the one exception is ticking an item that the user says they tried. It reads them again right before a change and changes single lines. What others wrote or ticked stays, and so does a template. A changed decision is a new answer; the old one stays. This is a duty of the agent, not a guarantee: when two change the same text in the same second, the later one wins.
 
 ## Blocks
 
@@ -18,7 +18,8 @@ What agents write on tickets and pull requests, and how a program reads it. *Tic
 - Lines at the end in which a tool names itself ("Generated with …") or that hold only a link to its session are not part of the text.
 - A block is understandable without the chat. In a public repository it holds nothing private from there.
 - Only the agent's main session writes blocks, never a subagent.
-- Plans, questions and answers count only from people who may write to the repository. In a public one anybody could write them otherwise. `## New` and `## Try` count in every pull request.
+- Without a ticket, plan, questions and answers go on the pull request as comments. A pull request that belongs to a ticket links it in the way the forge offers, also in another repository.
+- Plans, questions and answers count only from accounts that may write to the repository that holds the text, with tickets in a repository of their own that one. In a public one anybody could write them otherwise. `## New` and `## Try` count in every pull request.
 
 ## Fields
 
@@ -41,11 +42,25 @@ Fields are the lines `Name: value` directly below the heading. A name is one wor
 - A field that does not apply is left out. One without a value counts as missing. If one stands twice, the first counts.
 - Among the fields, a name that is not in the table or does not belong in this block does not end them. A program shows the line as text and reads on. So a later version can add a field.
 
-**`By:` is on everything an agent writes.** An ordinary comment without a block has it as its first line. In a pull request the one below `## New` also holds for `## Try`. It names who worked on the block last. Without it, the origin is unknown: a program shows the text and says so, but does not count it as a decision. `By:` is a statement, not proof, because agents often write under the user's own account.
+**`By:` is on everything an agent writes.** An ordinary comment without a block has it as its first line. In a pull request the one below `## New` also holds for `## Try`. It names who worked on the block last, never a computer, a user name or a path. Without it, the origin is unknown: a program shows the text and says so, but does not count it as a decision.
+
+## Who wrote it, and who decided
+
+Three things that a program keeps apart:
+
+| | Where it comes from |
+|---|---|
+| **Account** that published the text | the forge |
+| **Origin**, the agent or program that wrote it | `By:` |
+| **Person** who decided | `From:` and the text |
+
+None follows from another. Agents often write under a person's account, so the account proves neither who wrote nor who decided, and `By:` and `From:` are statements, not proof. With `From: chat` the person is known only if the text names them. With a link, a program shows the account of that comment, as an account. What is not known stays unknown, and a program says so.
+
+Whether an answer counts depends on the right to write, not on who the person is.
 
 ## `## Plan`
 
-A comment on the ticket, written when work begins.
+A comment, written when work begins.
 
 ```markdown
 ## Plan
@@ -61,13 +76,13 @@ The export finishes in seconds, also with many customers.
 ```
 
 - The text before the steps says what will be different. The steps are list items, `- [ ]` open and `- [x]` done.
-- A plan belongs to its branch. Whoever works on the branch continues it. A plan written before the branch exists names the planned one, or gets the line later. Without a branch it belongs to the one in `By:`.
+- A plan belongs to its branch. Whoever works on the branch continues it, or writes a new one with `Replaces:` if they cannot edit it. A plan written before the branch exists names the planned one, or gets the line later. Without a branch it belongs to the one in `By:`.
 - If there are several for one branch, the one created last counts. A branch name that is used again after the work is done gets a new plan.
 - A plan that another one replaces no longer counts, nor does its `Blocked:`.
 
 ## `## Question`
 
-A comment on the ticket, one per question.
+A comment of its own for each question.
 
 ```markdown
 ## Question
@@ -86,7 +101,7 @@ Should the export also hold archived customers?
 
 ## `## Answer`
 
-A comment on the ticket, or on the pull request when it is about something to try.
+A comment where the question stands, or on the pull request when it is about something to try.
 
 ```markdown
 ## Answer
@@ -101,7 +116,7 @@ Leave them out, but show how many were left out.
 - **Only a clear decision is written down.** "I would probably take A" leaves the question open, and the agent asks again. An answer that puts the decision off is none.
 - The agent may take over a free comment if it comes from someone who may decide and nothing suggests that an agent wrote it. In doubt it asks.
 - The text says what the person said. A program shows it wherever it shows the choice, because it may hold a condition. If it changes the option itself, `Choice:` is left out.
-- One `## Answer` per question. Several go into one comment, so that they arrive together. An answer stands on the ticket of its question; a set for several tickets is one comment on each.
+- One `## Answer` per question. Several go into one comment, so that they arrive together. An answer stands where its question stands; a set for several tickets is one comment on each.
 - With several answers to one question, the one created last counts, within one comment the one furthest down, also without `Replaces:`. Answers that do not count, such as those without `By:`, are left out first.
 - Without `To:` it is a decision nobody had asked for. It is written down if it changes what is built, and needs `Replaces:` when it changes an earlier one. It stands alone in its comment, so that a link leads to it.
 - Before writing, the agent looks at the answer that counts now. If it says the same already, no new one is needed. If the user goes back to an earlier decision, that is a new answer.
@@ -133,6 +148,7 @@ It opens, but the umlauts are broken.
 ```
 
 - If it is about one item, the text begins with a quote of it, word for word, in one line. Without a quote it is about the pull request as a whole.
+- Feedback that covers several pull requests is one `## Answer` on each. If it is unclear which one is meant, the agent asks.
 - `Result:` is left out when there is no clear verdict.
 - All feedback counts. Of several results for the same item, or for the pull request as a whole, the last one counts, in the same order as for answers.
 - A result is about the state that was tried. If that was not the newest one, the text says which. After a later push the result stays, and a program says that there are newer commits. It neither drops the result nor carries it over to them.
@@ -159,7 +175,8 @@ The export finishes in two seconds instead of a minute.
 - `## Try` holds only what the user has to judge themselves. All its items `- [ ]` and `- [x]` are things to try. Whatever else the description needs comes below a heading of its own.
 - Items differ in their words, so that a quote fits only one.
 - `none` as the only word, in capital or small letters, means nothing to try.
-- An item is ticked by the user, or by the agent when the user said that it is done.
+- A tick means tried, not that it worked. The user ticks an item, or the agent when the user said that they tried it, also after the merge.
+- After a fix the agent adds a new item that says what to try again. The old one stays.
 - Both blocks belong to the branch. Whoever works on it keeps them up to date.
 
 ## When a block does not follow the form
@@ -170,6 +187,7 @@ A program drops nothing in silence:
 |---|---|
 | A block other than `## Answer` stands twice in one text | shows the second one too and says that it does not count |
 | `By:` is missing | shows the text, origin unknown, no decision |
+| It cannot be found out whether the account may write | shows the text and says so, no decision |
 | `## Try` has text, but no items and not `none` | shows the text as it is and says that the list is missing |
 | `## Try` is missing or empty | says that nothing is known about what to try |
 | `Choice:` or `Recommended:` names no option of the question | treats it as missing and shows the text |
