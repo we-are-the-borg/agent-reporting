@@ -61,6 +61,7 @@ It is plain Markdown. It needs no service, no account and no tool of ours.
 - [`prompt.md`](prompt.md): the same rule with the steps for many repositories
 - [`INTEGRATE.md`](INTEGRATE.md): how to build the format into your own skills, workflows and programs
 - [`SPEC.md`](SPEC.md): the format, for those who write a program that reads or writes it
+- [`examples/`](examples/README.md): texts and what a program reads in them, to test a reader with
 
 ## What it is not
 

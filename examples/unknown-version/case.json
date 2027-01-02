@@ -1,0 +1,36 @@
+{
+  "about": "The repository follows a version with a higher first number. Blocks are shown, and nothing counts.",
+  "version": "2.0",
+  "texts": [
+    {
+      "file": "question.md",
+      "link": "https://example.com/tickets/12#comment-3",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T09:00:00Z"
+    },
+    {
+      "file": "answer.md",
+      "link": "https://example.com/tickets/12#comment-4",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T10:00:00Z"
+    }
+  ],
+  "expected": {
+    "questions": [],
+    "decisions": [],
+    "shown": [
+      {
+        "link": "https://example.com/tickets/12#comment-3",
+        "why": "unknown version"
+      },
+      {
+        "link": "https://example.com/tickets/12#comment-4",
+        "why": "unknown version"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "about": "An unknown field is shown and does not end the fields. After the empty line everything is text.",
+  "version": "1.0",
+  "texts": [
+    {
+      "file": "question.md",
+      "link": "https://example.com/tickets/12#comment-3",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T09:00:00Z"
+    }
+  ],
+  "expected": {
+    "questions": [
+      {
+        "link": "https://example.com/tickets/12#comment-3",
+        "state": "open",
+        "recommended": "B",
+        "unknown": {
+          "For": "the accounting team"
+        },
+        "text": "Note: the list is sent every night."
+      }
+    ]
+  }
+}

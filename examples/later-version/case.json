@@ -1,0 +1,34 @@
+{
+  "about": "A higher second number is read as usual.",
+  "version": "1.7",
+  "texts": [
+    {
+      "file": "question.md",
+      "link": "https://example.com/tickets/12#comment-3",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T09:00:00Z"
+    },
+    {
+      "file": "answer.md",
+      "link": "https://example.com/tickets/12#comment-4",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T10:00:00Z"
+    }
+  ],
+  "expected": {
+    "questions": [
+      {
+        "link": "https://example.com/tickets/12#comment-3",
+        "state": "answered",
+        "answer": {
+          "link": "https://example.com/tickets/12#comment-4",
+          "choice": "B"
+        }
+      }
+    ]
+  }
+}

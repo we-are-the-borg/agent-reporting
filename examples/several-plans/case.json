@@ -1,0 +1,72 @@
+{
+  "about": "The last plan of a branch counts. A plan that another one replaces does not, nor does its Blocked.",
+  "version": "1.0",
+  "texts": [
+    {
+      "file": "first.md",
+      "link": "https://example.com/tickets/12#comment-1",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T09:00:00Z"
+    },
+    {
+      "file": "other-repository.md",
+      "link": "https://example.com/tickets/12#comment-2",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T10:00:00Z"
+    },
+    {
+      "file": "blocked.md",
+      "link": "https://example.com/tickets/12#comment-3",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T11:00:00Z"
+    },
+    {
+      "file": "second.md",
+      "link": "https://example.com/tickets/12#comment-4",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T12:00:00Z"
+    },
+    {
+      "file": "replaces.md",
+      "link": "https://example.com/tickets/12#comment-5",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T13:00:00Z"
+    }
+  ],
+  "expected": {
+    "plans": [
+      {
+        "link": "https://example.com/tickets/12#comment-1",
+        "counts": false
+      },
+      {
+        "link": "https://example.com/tickets/12#comment-2",
+        "counts": true,
+        "branch": "example/api:fix/export"
+      },
+      {
+        "link": "https://example.com/tickets/12#comment-3",
+        "counts": false
+      },
+      {
+        "link": "https://example.com/tickets/12#comment-4",
+        "counts": true
+      },
+      {
+        "link": "https://example.com/tickets/12#comment-5",
+        "counts": true,
+        "blocked": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "about": "A plan with steps, a field without a value, and the line in which a tool names itself.",
+  "version": "1.0",
+  "texts": [
+    {
+      "file": "plan.md",
+      "link": "https://example.com/tickets/12#comment-1",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T09:00:00Z"
+    }
+  ],
+  "expected": {
+    "plans": [
+      {
+        "link": "https://example.com/tickets/12#comment-1",
+        "counts": true,
+        "by": "Claude Code",
+        "branch": "fix/export",
+        "blocked": null,
+        "text": "The export finishes in seconds.",
+        "steps": [
+          {
+            "text": "Measure where the time goes",
+            "done": true
+          },
+          {
+            "text": "Read the customers in one query",
+            "done": false
+          }
+        ]
+      }
+    ]
+  }
+}

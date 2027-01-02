@@ -1,0 +1,51 @@
+{
+  "about": "An agent writes down what somebody said in a free comment. The text may hold a condition.",
+  "version": "1.0",
+  "texts": [
+    {
+      "file": "question.md",
+      "link": "https://example.com/tickets/12#comment-3",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T09:00:00Z"
+    },
+    {
+      "file": "free.md",
+      "link": "https://example.com/tickets/12#comment-4",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T10:00:00Z"
+    },
+    {
+      "file": "answer.md",
+      "link": "https://example.com/tickets/12#comment-5",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T11:00:00Z"
+    }
+  ],
+  "expected": {
+    "questions": [
+      {
+        "link": "https://example.com/tickets/12#comment-3",
+        "state": "answered",
+        "text": "Should the export also hold archived customers?",
+        "options": {
+          "A": "no. The list stays short.",
+          "B": "yes, with a column that says so."
+        },
+        "recommended": "A",
+        "answer": {
+          "link": "https://example.com/tickets/12#comment-5",
+          "by": "Codex",
+          "choice": "A",
+          "from": "https://example.com/tickets/12#comment-4",
+          "text": "Leave them out, but show how many were left out."
+        }
+      }
+    ]
+  }
+}

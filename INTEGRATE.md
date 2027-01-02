@@ -36,7 +36,7 @@ If a skill already says how to write plans, questions or pull requests, take tha
 
 ## You write a program that reads or writes it
 
-[`SPEC.md`](SPEC.md) says what counts, and what to do with a block that does not follow the form.
+[`SPEC.md`](SPEC.md) says what counts, and what to do with a block that does not follow the form. [`examples/`](examples/README.md) holds texts and what a program should read in them.
 
 ## Say that you follow it
 

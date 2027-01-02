@@ -1,0 +1,30 @@
+{
+  "about": "Headings in a code block, a quote and an HTML comment are none. Neither is ### nor an underlined line.",
+  "version": "1.0",
+  "texts": [
+    {
+      "file": "comment.md",
+      "link": "https://example.com/tickets/12#comment-1",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T09:00:00Z"
+    }
+  ],
+  "expected": {
+    "plans": [
+      {
+        "link": "https://example.com/tickets/12#comment-1",
+        "counts": true,
+        "steps": [
+          {
+            "text": "Write the guide",
+            "done": false
+          }
+        ]
+      }
+    ],
+    "questions": [],
+    "decisions": []
+  }
+}

@@ -1,6 +1,6 @@
 # The format, version 1.0 (draft)
 
-What agents write on tickets and pull requests, and how a program reads it. *Ticket* means an issue on GitHub or GitLab or a ticket in another tracker, *pull request* also a merge request, *user* the person the agent works for.
+What agents write on tickets and pull requests, and how a program reads it. [`examples/`](examples/README.md) has cases to test a reader with. *Ticket* means an issue on GitHub or GitLab or a ticket in another tracker, *pull request* also a merge request, *user* the person the agent works for.
 
 ## Two principles
 
@@ -194,7 +194,7 @@ A program drops nothing in silence:
 | An answer has no text, no valid `Choice:` and no `Withdrawn:` | shows it, and the question stays open |
 | `Withdrawn:` stands in an answer without a question | shows it, and it decides nothing |
 | `Result:` has another value, or `To:` leads to no pull request | treats it as missing and shows the text |
-| A quote fits no item to try, or several | shows the feedback with the pull request, and gives it to no item |
+| A quote fits no item to try, or several | shows the feedback with the pull request; its result counts for no item, and not for the pull request as a whole |
 | `To:` or `Replaces:` leads nowhere, or `Replaces:` to a comment with several answers | shows the block as if the field were missing, with the link |
 
 ## The rule in a repository

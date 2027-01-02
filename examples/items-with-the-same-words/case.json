@@ -1,0 +1,78 @@
+{
+  "about": "A quote that fits two items or none belongs to the pull request and to no item. An unknown result counts as missing.",
+  "version": "1.0",
+  "texts": [
+    {
+      "file": "description.md",
+      "link": "https://example.com/pulls/15",
+      "in": "description",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T09:00:00Z"
+    },
+    {
+      "file": "two.md",
+      "link": "https://example.com/pulls/15#comment-1",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T10:00:00Z"
+    },
+    {
+      "file": "none.md",
+      "link": "https://example.com/pulls/15#comment-2",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T11:00:00Z"
+    },
+    {
+      "file": "unknown.md",
+      "link": "https://example.com/pulls/15#comment-3",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T12:00:00Z"
+    }
+  ],
+  "expected": {
+    "pulls": [
+      {
+        "link": "https://example.com/pulls/15",
+        "try": "items",
+        "items": [
+          {
+            "text": "Does the file open?",
+            "result": null
+          },
+          {
+            "text": "Does the file open?",
+            "result": null
+          },
+          {
+            "text": "Is the name right?",
+            "result": null
+          }
+        ],
+        "result": null,
+        "feedback": [
+          {
+            "link": "https://example.com/pulls/15#comment-1",
+            "item": null,
+            "result": "fails"
+          },
+          {
+            "link": "https://example.com/pulls/15#comment-2",
+            "item": null,
+            "result": "works"
+          },
+          {
+            "link": "https://example.com/pulls/15#comment-3",
+            "item": "Is the name right?",
+            "result": null
+          }
+        ]
+      }
+    ]
+  }
+}

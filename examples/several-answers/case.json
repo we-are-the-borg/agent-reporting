@@ -1,0 +1,53 @@
+{
+  "about": "One comment answers two questions, and the first one twice. The lower answer counts.",
+  "version": "1.0",
+  "texts": [
+    {
+      "file": "question-1.md",
+      "link": "https://example.com/tickets/12#comment-3",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T09:00:00Z"
+    },
+    {
+      "file": "question-2.md",
+      "link": "https://example.com/tickets/12#comment-4",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T10:00:00Z"
+    },
+    {
+      "file": "answers.md",
+      "link": "https://example.com/tickets/12#comment-5",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T11:00:00Z"
+    }
+  ],
+  "expected": {
+    "questions": [
+      {
+        "link": "https://example.com/tickets/12#comment-3",
+        "state": "answered",
+        "answer": {
+          "link": "https://example.com/tickets/12#comment-5",
+          "choice": "B",
+          "from": "chat",
+          "text": "No, put them in after all."
+        }
+      },
+      {
+        "link": "https://example.com/tickets/12#comment-4",
+        "state": "answered",
+        "answer": {
+          "link": "https://example.com/tickets/12#comment-5",
+          "choice": null,
+          "text": "customers.csv"
+        }
+      }
+    ]
+  }
+}
