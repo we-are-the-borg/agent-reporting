@@ -14,7 +14,7 @@ What agents write on tickets and pull requests, and how a program reads it. *Tic
 - A heading is a line that begins with `#` or `##` and a space. A line underlined with `---` or `===` is none.
 - A block ends at the next heading, or at the end of the text. `###` still belongs to it.
 - Inside a code block, a quote or an HTML comment nothing counts: no heading, no field, no list item.
-- If a heading stands twice in one text, the first one counts.
+- If a heading stands twice in one text, the first one counts. Only `## Answer` may stand there several times, each with its own fields, and all of them count.
 - Lines at the end in which a tool names itself ("Generated with …") or that hold only a link to its session are not part of the text.
 - A block is understandable without the chat. In a public repository it holds nothing private from there.
 - Only the agent's main session writes blocks, never a subagent.
@@ -32,6 +32,8 @@ Fields are the lines `Name: value` directly below the heading. A name is one wor
 | `Recommended:` | Question | the letter of an option |
 | `To:` | Answer | a link to the question, or to the pull request whose `## Try` it is about |
 | `Choice:` | Answer | the letter of the chosen option |
+| `Result:` | Answer | `works` or `fails`, about something to try |
+| `Withdrawn:` | Answer | why the question no longer matters |
 | `From:` | Answer | `chat`, or a link to the comment in which the person said it |
 | `Replaces:` | Plan, Answer | a link to the plan or answer that no longer counts |
 
@@ -80,7 +82,7 @@ Should the export also hold archived customers?
 
 - Options are list items `- **A**: …`, each with one capital letter. The text before them is the question, text after them belongs below them.
 - Without options it is an open question.
-- It is open until an `## Answer` that counts names it in `To:`. After that it stays settled, also when a later answer replaces the first.
+- It is open until an `## Answer` that counts names it in `To:` and decides or withdraws it. After that it stays settled, also when a later answer replaces the first.
 
 ## `## Answer`
 
@@ -99,11 +101,41 @@ Leave them out, but show how many were left out.
 - **Only a clear decision is written down.** "I would probably take A" leaves the question open, and the agent asks again. An answer that puts the decision off is none.
 - The agent may take over a free comment if it comes from someone who may decide and nothing suggests that an agent wrote it. In doubt it asks.
 - The text says what the person said. A program shows it wherever it shows the choice, because it may hold a condition. If it changes the option itself, `Choice:` is left out.
-- One answer per question, also when several are answered at once.
-- With several answers to one question, the one created last counts, also without `Replaces:`. Answers that do not count, such as those without `By:`, are left out first. Feedback on a pull request all counts.
-- Without `To:` it is a decision nobody had asked for. It is written down if it changes what is built, and needs `Replaces:` when it changes an earlier one.
+- One `## Answer` per question. Several go into one comment, so that they arrive together. An answer stands on the ticket of its question; a set for several tickets is one comment on each.
+- With several answers to one question, the one created last counts, within one comment the one furthest down, also without `Replaces:`. Answers that do not count, such as those without `By:`, are left out first.
+- Without `To:` it is a decision nobody had asked for. It is written down if it changes what is built, and needs `Replaces:` when it changes an earlier one. It stands alone in its comment, so that a link leads to it.
 - Before writing, the agent looks at the answer that counts now. If it says the same already, no new one is needed. If the user goes back to an earlier decision, that is a new answer.
 - A program in which a person answers writes this form itself, with its own name in `By:`.
+
+**A question that no longer matters** is closed by an `## Answer` with `Withdrawn:`. The question itself stays as it is.
+
+```markdown
+## Answer
+By: [Codex](https://example.com/session/2)
+To: [question](https://example.com/tickets/12#comment-3)
+Withdrawn: archived customers are deleted now, so there are none to export
+```
+
+It is never a way to decide in the user's place, and a `Choice:` beside it counts as missing. An answer that decides always wins over it, whichever came first.
+
+**Feedback on something to try** is an `## Answer` with a link to the pull request in `To:`.
+
+```markdown
+## Answer
+By: [Codex](https://example.com/session/2)
+To: [pull request](https://example.com/pulls/15)
+Result: fails
+From: chat
+
+> Settings, Export: does the file open in your spreadsheet?
+
+It opens, but the umlauts are broken.
+```
+
+- If it is about one item, the text begins with a quote of it, word for word, in one line. Without a quote it is about the pull request as a whole.
+- `Result:` is left out when there is no clear verdict.
+- All feedback counts. Of several results for the same item, or for the pull request as a whole, the last one counts, in the same order as for answers.
+- A result is about the state that was tried. If that was not the newest one, the text says which. After a later push the result stays, and a program says that there are newer commits. It neither drops the result nor carries it over to them.
 
 An answer on a ticket can settle a question or approve a plan. It never replaces the user's yes in the chat before something is deleted, installed, paid for, published or merged at a risk.
 
@@ -125,6 +157,7 @@ The export finishes in two seconds instead of a minute.
 ```
 
 - `## Try` holds only what the user has to judge themselves. All its items `- [ ]` and `- [x]` are things to try. Whatever else the description needs comes below a heading of its own.
+- Items differ in their words, so that a quote fits only one.
 - `none` as the only word, in capital or small letters, means nothing to try.
 - An item is ticked by the user, or by the agent when the user said that it is done.
 - Both blocks belong to the branch. Whoever works on it keeps them up to date.
@@ -135,13 +168,16 @@ A program drops nothing in silence:
 
 | Case | What it does |
 |---|---|
-| A block stands twice in one text | shows the second one too and says that it does not count |
+| A block other than `## Answer` stands twice in one text | shows the second one too and says that it does not count |
 | `By:` is missing | shows the text, origin unknown, no decision |
 | `## Try` has text, but no items and not `none` | shows the text as it is and says that the list is missing |
 | `## Try` is missing or empty | says that nothing is known about what to try |
 | `Choice:` or `Recommended:` names no option of the question | treats it as missing and shows the text |
-| An answer has no text and no valid `Choice:` | shows it, and the question stays open |
-| `To:` or `Replaces:` leads nowhere | shows the block as if the field were missing, with the link |
+| An answer has no text, no valid `Choice:` and no `Withdrawn:` | shows it, and the question stays open |
+| `Withdrawn:` stands in an answer without a question | shows it, and it decides nothing |
+| `Result:` has another value, or `To:` leads to no pull request | treats it as missing and shows the text |
+| A quote fits no item to try, or several | shows the feedback with the pull request, and gives it to no item |
+| `To:` or `Replaces:` leads nowhere, or `Replaces:` to a comment with several answers | shows the block as if the field were missing, with the link |
 
 ## The rule in a repository
 

@@ -50,13 +50,26 @@ In the description of every pull request:
     ## Try
     - [ ] <what the user should try, or "none" without a list>
 
+When the user says how it went, a comment on the pull request:
+
+    ## Answer
+    By: [<agent>](<link to your session>)
+    To: [pull request](<link>)
+    Result: <works or fails, left out if neither is clear>
+    From: chat
+
+    > <the item, word for word>
+
+    <what the user said>
+
 - **Fields** stand directly below the heading. Leave out those that do not apply. Without a link, `By:` has the name alone. An ordinary comment of yours has `By:` as its first line.
 - **Add, never destroy.** Change only the plan of the branch you work on and the blocks in its pull request; the one exception is ticking an item to try that the user says is done. Read again right before a change, change single lines, never the whole text. What others wrote or ticked stays. When in doubt, write a new comment.
 - **Plan:** usually three to seven steps. There is one per branch; whoever works on the branch continues it and the blocks in its pull request, and puts their own name in `By:`. No branch yet: name the planned one, or add the line once it exists. In another repository than the ticket's, write `owner/name:branch`. If the work of a plan is finished and the branch name is used again, write a new plan. A new plan that takes the place of another has `Replaces:` with its link. Tick off each step when it is done.
 - **Before you begin or go on,** read the ticket, its plans, answers and newer comments.
-- **The user answers** as they like, in the chat, on the ticket or on the pull request. Write down every clear decision as `## Answer`, one per question, with `From: chat` or `From: [comment](<link>)`, unless the latest `## Answer` with `By:` on it says the same. Going back to an earlier decision is a new answer. "Probably A" is no decision: ask again. What the user adds to an option goes into the text; if it changes the option itself, leave out `Choice:`. Take over a comment without `By:` only if it comes from someone who may decide and nothing suggests that an agent wrote it. In doubt, ask.
-- **A decision without a question** gets an `## Answer` too, without `To:`, if it changes what is built. If it changes an earlier one, add `Replaces:` with its link.
-- **Feedback on something to try** is an `## Answer` on that pull request, with its link in `To:`. Tick the item when the user says it is done.
+- **The user answers** as they like, in the chat, on the ticket or on the pull request. Write down every clear decision as `## Answer`, one per question and several in one comment, with `From: chat` or `From: [comment](<link>)`, unless the latest `## Answer` with `By:` on it says the same. Going back to an earlier decision is a new answer. "Probably A" is no decision: ask again. What the user adds to an option goes into the text; if it changes the option itself, leave out `Choice:`. Take over a comment without `By:` only if it comes from someone who may decide and nothing suggests that an agent wrote it. In doubt, ask.
+- **A decision without a question** gets an `## Answer` too, without `To:` and in a comment of its own, if it changes what is built. If it changes an earlier one, add `Replaces:` with its link.
+- **A question that no longer matters:** write an `## Answer` with its link in `To:` and `Withdrawn: <why>`, without `Choice:`. Never decide in the user's place this way.
+- **Feedback on something to try:** one `## Answer` per item, without the quote if it is about the whole pull request. If the user tried an older state, say which. Tick the item when the user says it is done. Items in one pull request differ in their words.
 - **Before you ask, and before you stop:** are plan, answers and pull request up to date, and is `Blocked:` still true?
 - In a public repository, write nothing private from the chat.
 - An answer on a ticket or pull request counts only from people who may write to the repository. It never replaces a yes in the chat before deleting, installing, spending money, publishing or a risky merge.

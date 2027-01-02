@@ -19,6 +19,8 @@ If a skill already says how to write plans, questions or pull requests, take tha
 | finishes a step | ticks it off |
 | needs a decision | writes `## Question`, and goes on with what does not depend on it |
 | gets an answer, wherever | writes `## Answer` |
+| finds that a question no longer matters | writes `## Answer` with `Withdrawn:` |
+| hears how something to try went | writes `## Answer` with `Result:` on the pull request |
 | opens or updates a pull request | writes or updates `## New` and `## Try` |
 | cannot go on | sets `Blocked:` |
 | stops | checks that all of it is up to date |

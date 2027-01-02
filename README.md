@@ -14,7 +14,7 @@ The ticket and the pull request are where everybody looks anyway. So agents repo
 |---|---|---|
 | `## Plan` | ticket | what will be different, and the steps, ticked off as they are done |
 | `## Question` | ticket | one question with options and a recommendation |
-| `## Answer` | ticket or pull request | what the user decided, also when they said it in the chat |
+| `## Answer` | ticket or pull request | what the user decided or found when trying, also when they said it in the chat |
 | `## New` | pull request | what one can now do or see |
 | `## Try` | pull request | what the user should try for themselves |
 
