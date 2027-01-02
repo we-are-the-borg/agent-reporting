@@ -1,5 +1,4 @@
 ## Question
-By: [Claude Code](https://example.com/session/1)
 Recommended: A
 
 Should the export also hold archived customers?

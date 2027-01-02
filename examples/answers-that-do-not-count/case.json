@@ -1,5 +1,5 @@
 {
-  "about": "The last answer that counts wins. One without By and one from an account that may not write are left out first.",
+  "about": "The last answer that counts wins. One without By, one from an account that may not write and an empty one do not count. A question without By is read as usual.",
   "version": "1.0",
   "texts": [
     {
@@ -41,6 +41,14 @@
       "account": "visitor",
       "mayWrite": false,
       "created": "2027-02-01T13:00:00Z"
+    },
+    {
+      "file": "empty.md",
+      "link": "https://example.com/tickets/12#comment-8",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T14:00:00Z"
     }
   ],
   "expected": {
@@ -51,7 +59,8 @@
         "answer": {
           "link": "https://example.com/tickets/12#comment-5",
           "choice": "B"
-        }
+        },
+        "by": null
       }
     ],
     "shown": [
@@ -62,6 +71,10 @@
       {
         "link": "https://example.com/tickets/12#comment-7",
         "why": "may not write"
+      },
+      {
+        "link": "https://example.com/tickets/12#comment-8",
+        "why": "says nothing"
       }
     ]
   }

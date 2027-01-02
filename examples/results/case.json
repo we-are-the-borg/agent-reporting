@@ -1,5 +1,5 @@
 {
-  "about": "Of two results for one item the last counts. One came before the last push. A tick says nothing about the result.",
+  "about": "Of two results for one item the last counts. One came before the last push. A tick says nothing about the result. One from an account that may not write does not count.",
   "version": "1.0",
   "texts": [
     {
@@ -33,6 +33,14 @@
       "account": "anna",
       "mayWrite": true,
       "created": "2027-02-01T12:00:00Z"
+    },
+    {
+      "file": "stranger.md",
+      "link": "https://example.com/pulls/15#comment-4",
+      "in": "comment",
+      "account": "visitor",
+      "mayWrite": false,
+      "created": "2027-02-01T13:00:00Z"
     }
   ],
   "pushed": {
@@ -87,6 +95,12 @@
             "text": "Feels much faster."
           }
         ]
+      }
+    ],
+    "shown": [
+      {
+        "link": "https://example.com/pulls/15#comment-4",
+        "why": "may not write"
       }
     ]
   }

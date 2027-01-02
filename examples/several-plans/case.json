@@ -1,7 +1,15 @@
 {
-  "about": "The last plan of a branch counts. A plan that another one replaces does not, nor does its Blocked.",
+  "about": "Only the last plan of a branch can count. When another one replaces it, no earlier one takes its place.",
   "version": "1.0",
   "texts": [
+    {
+      "file": "earlier-names.md",
+      "link": "https://example.com/tickets/12#comment-6",
+      "in": "comment",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T08:30:00Z"
+    },
     {
       "file": "first.md",
       "link": "https://example.com/tickets/12#comment-1",
@@ -45,6 +53,10 @@
   ],
   "expected": {
     "plans": [
+      {
+        "link": "https://example.com/tickets/12#comment-6",
+        "counts": false
+      },
       {
         "link": "https://example.com/tickets/12#comment-1",
         "counts": false

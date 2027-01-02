@@ -1,6 +1,6 @@
 {
-  "about": "A plan with steps, a field without a value, and the line in which a tool names itself.",
-  "version": "1.0",
+  "about": "A plan with steps, a field without a value, and the line in which a tool names itself. The repository still has a draft of the rule.",
+  "version": "1",
   "texts": [
     {
       "file": "plan.md",

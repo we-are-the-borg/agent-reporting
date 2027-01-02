@@ -18,6 +18,8 @@ The ticket and the pull request are where everybody looks anyway. So agents repo
 | `## New` | pull request | what one can now do or see |
 | `## Try` | pull request | what the user should try for themselves |
 
+Without a ticket, all of it goes on the pull request.
+
 On a ticket it looks like this. The agent asks:
 
 ```markdown

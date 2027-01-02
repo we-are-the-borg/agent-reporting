@@ -1,5 +1,5 @@
 {
-  "about": "Nothing to try, a text without a list, and no block at all are three different things. New stands twice, and the first counts.",
+  "about": "Nothing to try, a text without a list, and no block at all or an empty one are three different things. New stands twice, and the first counts.",
   "version": "1.0",
   "texts": [
     {
@@ -33,6 +33,14 @@
       "account": "visitor",
       "mayWrite": false,
       "created": "2027-02-01T12:00:00Z"
+    },
+    {
+      "file": "template.md",
+      "link": "https://example.com/pulls/5",
+      "in": "description",
+      "account": "anna",
+      "mayWrite": true,
+      "created": "2027-02-01T13:00:00Z"
     }
   ],
   "expected": {
@@ -60,6 +68,10 @@
             "tried": false
           }
         ]
+      },
+      {
+        "link": "https://example.com/pulls/5",
+        "try": "unknown"
       }
     ],
     "shown": [
